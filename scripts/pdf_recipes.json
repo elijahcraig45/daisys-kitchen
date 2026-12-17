@@ -162,7 +162,7 @@
       }
     ],
     "steps": [
-      "Preheat the oven to 400\u00b0F (200\u00b0C). Line a baking sheet with parchment paper.",
+      "Preheat the oven to 400°F (200°C). Line a baking sheet with parchment paper.",
       "Marinate the chicken tenders with a splash of soy sauce, garlic and ginger for 15 minutes.",
       "Dip the chicken tenders into the beaten eggs, then into the panko breadcrumbs.",
       "Place on the baking sheet and bake until golden brown and crispy, about 15 minutes.",
@@ -271,7 +271,7 @@
     "steps": [
       "Transfer the spring roll sheets from the freezer to the fridge or kitchen counter and let them thaw naturally.",
       "Add 2 tablespoons of olive oil to a non-stick pan and heat over a low flame.",
-      "Add the onions and garlic and saut\u00e9 for a few seconds over low heat, until fragrant.",
+      "Add the onions and garlic and sauté for a few seconds over low heat, until fragrant.",
       "Add all of the vegetables and cook over medium heat for 2 minutes.",
       "Add the salt, pepper, soy sauce and Sriracha. Mix well.",
       "Turn the heat to low, cover the pan and let the vegetables cook for about 4 to 5 minutes.",
@@ -553,7 +553,7 @@
     ],
     "steps": [
       "In a large, shallow dish, combine the honey, mustard, garlic, oil and salt to taste. Go easy on the salt if serving with bacon, which will add its own. Coat the chicken evenly in the sauce and set aside.",
-      "Heat a nonstick pan or skillet over medium heat. Fry the bacon until crispy, then transfer to a plate. In the same pan, sear the chicken fillets on each side in the oil left from the bacon, until they just begin to brown \u2014 about 3 minutes per side. They will not be cooked through yet, as they finish in the sauce.",
+      "Heat a nonstick pan or skillet over medium heat. Fry the bacon until crispy, then transfer to a plate. In the same pan, sear the chicken fillets on each side in the oil left from the bacon, until they just begin to brown — about 3 minutes per side. They will not be cooked through yet, as they finish in the sauce.",
       "Add any remaining honey mustard sauce to the pan along with the cream and milk. Bring to a simmer, stirring occasionally to mix the flavours through the sauce, about 3 minutes, until the chicken is cooked through. Transfer the chicken to a warm plate.",
       "Pour the cornstarch mixture into the centre of the pan, mixing it through the sauce until it thickens. Return the chicken to the pan and coat with the sauce. Top with the bacon and garnish with parsley.",
       "Serve over steamed or roasted vegetables for a lighter option. It is also good with pasta, rice or mashed potatoes."
@@ -620,7 +620,7 @@
       }
     ],
     "steps": [
-      "Preheat the oven to 375\u00b0F (190\u00b0C).",
+      "Preheat the oven to 375°F (190°C).",
       "Thaw the frozen vegetables completely, defrosting them in the microwave if you like.",
       "Mix together the soup and sour cream. Mix in the poultry seasoning and pepper, then the chicken and vegetables.",
       "On a lightly floured surface, unroll the crescent dough. Pinch the diagonal lines together and cut into 8 squares.",
@@ -862,7 +862,7 @@
       "quick",
       "honey garlic"
     ],
-    "notes": "Chicken breast works in place of thighs, though thighs are more tender and stand up better to high heat. If using breast, slice into thick strips or flatten with a rolling pin so it cooks through quickly and evenly.\n\nTo make it gluten free, replace the soy sauce with tamari, use gluten free chicken stock, and check your rice vinegar is gluten free.\n\nIngredient swaps: rice vinegar can be swapped for apple cider or white wine vinegar plus 1/4 teaspoon of sugar; light soy sauce for 3/4 tablespoon of dark soy sauce; and the vegetable oil for any neutral high-heat oil such as rapeseed, sunflower or ghee.\n\nTo make ahead or freeze: cook, cool quickly and cover, then refrigerate or freeze. Defrost overnight in the refrigerator and reheat covered with foil on a baking tray at 350\u00b0F (180\u00b0C) for 12 to 15 minutes, until piping hot. The chicken will not be quite as tender reheated.\n\nNutrition is per serving, excluding rice: 472 calories, 29g carbohydrates, 45g protein, 19g fat.",
+    "notes": "Chicken breast works in place of thighs, though thighs are more tender and stand up better to high heat. If using breast, slice into thick strips or flatten with a rolling pin so it cooks through quickly and evenly.\n\nTo make it gluten free, replace the soy sauce with tamari, use gluten free chicken stock, and check your rice vinegar is gluten free.\n\nIngredient swaps: rice vinegar can be swapped for apple cider or white wine vinegar plus 1/4 teaspoon of sugar; light soy sauce for 3/4 tablespoon of dark soy sauce; and the vegetable oil for any neutral high-heat oil such as rapeseed, sunflower or ghee.\n\nTo make ahead or freeze: cook, cool quickly and cover, then refrigerate or freeze. Defrost overnight in the refrigerator and reheat covered with foil on a baking tray at 350°F (180°C) for 12 to 15 minutes, until piping hot. The chicken will not be quite as tender reheated.\n\nNutrition is per serving, excluding rice: 472 calories, 29g carbohydrates, 45g protein, 19g fat.",
     "ingredients": [
       {
         "name": "Chicken thighs",
@@ -957,6 +957,3324 @@
       "Combine the honey, stock, rice vinegar and light soy sauce in a bowl and stir together.",
       "Add the sauce to the pan. Turn the heat up and bring to the boil, then simmer for 4 to 5 minutes, until the sauce reduces and thickens and the chicken is cooked through.",
       "Sprinkle on the chopped parsley and chilli flakes and serve over boiled rice."
+    ]
+  },
+  {
+    "title": "Classic Regular Flour Pancakes",
+    "description": "Light, fluffy classic buttermilk-style pancakes made with everyday all-purpose flour, melted butter, and vanilla extract.",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "category": "Breakfast",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Easy Regular Flour Pancake Recipe | All-Purpose Flour",
+    "tags": [
+      "breakfast",
+      "pancakes",
+      "classic",
+      "quick"
+    ],
+    "notes": null,
+    "ingredients": [
+      {
+        "name": "All-purpose flour",
+        "amount": "1 1/2",
+        "unit": "cups",
+        "notes": "dry"
+      },
+      {
+        "name": "Baking powder",
+        "amount": "3 1/2",
+        "unit": "tsp",
+        "notes": "dry"
+      },
+      {
+        "name": "Sugar",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "dry"
+      },
+      {
+        "name": "Salt",
+        "amount": "1/4",
+        "unit": "tsp",
+        "notes": "dry"
+      },
+      {
+        "name": "Milk",
+        "amount": "1 1/4",
+        "unit": "cups",
+        "notes": "wet"
+      },
+      {
+        "name": "Egg",
+        "amount": "1",
+        "unit": "large",
+        "notes": "wet"
+      },
+      {
+        "name": "Melted butter",
+        "amount": "3",
+        "unit": "tbsp",
+        "notes": "wet"
+      },
+      {
+        "name": "Vanilla extract",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "wet"
+      }
+    ],
+    "steps": [
+      "Whisk the dry ingredients in a bowl.",
+      "Pour in the wet ingredients and fold gently with a spatula until just moistened, leaving small lumps for a fluffy texture.",
+      "Pour 1/4 cup portions of batter onto a lightly greased skillet over medium-low heat.",
+      "Flip when bubbles form and pop on the surface, cooking until the bottoms are golden brown."
+    ]
+  },
+  {
+    "title": "Home-Milled Soft White Wheat Pancakes",
+    "description": "Tender, nutty pancakes made with extra-fine freshly milled Soft White Wheat flour and buttermilk or whole milk.",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 15,
+    "category": "Breakfast",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "breakfast",
+      "pancakes",
+      "home-milled",
+      "soft white wheat"
+    ],
+    "notes": "Yield: 8 to 10 medium pancakes. Grind Setting: Extra Fine (Soft White Wheat).",
+    "ingredients": [
+      {
+        "name": "Freshly milled Soft White Wheat flour",
+        "amount": "2",
+        "unit": "cups (approx. 300g)",
+        "notes": "finest setting"
+      },
+      {
+        "name": "Baking powder",
+        "amount": "2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Baking soda",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Salt",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Sugar",
+        "amount": "2",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Egg",
+        "amount": "1",
+        "unit": "large",
+        "notes": null
+      },
+      {
+        "name": "Buttermilk or whole milk",
+        "amount": "1 1/2 to 1 3/4",
+        "unit": "cups",
+        "notes": null
+      },
+      {
+        "name": "Butter",
+        "amount": "3",
+        "unit": "tbsp",
+        "notes": "melted and cooled"
+      },
+      {
+        "name": "Vanilla extract",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      }
+    ],
+    "steps": [
+      "Mill Soft White Wheat on the finest setting. Whisk flour, baking powder, baking soda, salt, and sugar together in a large bowl to aerate.",
+      "In a separate bowl, whisk together the egg, milk, melted butter, and vanilla.",
+      "Make a well in the dry ingredients, pour in the wet mixture, and fold with a spatula until just moistened.",
+      "Cook 1/4 cup portions on a lightly greased skillet over medium-low heat, flipping when bubbles form and pop on the surface and cooking until golden brown."
+    ]
+  },
+  {
+    "title": "Home-Milled Soft White Wheat Waffles",
+    "description": "Crisp-edged, light waffles built with finely milled Soft White Wheat flour, separated eggs, and melted butter.",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 20,
+    "category": "Breakfast",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "breakfast",
+      "waffles",
+      "home-milled",
+      "soft white wheat"
+    ],
+    "notes": "Yield: 4 to 6 large waffles. Grind Setting: Fine (double-pass if gritty). Freshly milled flour is thirstier than store-bought, so the batter will appear thick initially.",
+    "ingredients": [
+      {
+        "name": "Freshly milled Soft White Wheat flour",
+        "amount": "2",
+        "unit": "cups (approx. 300g)",
+        "notes": "finest notch, double-pass if gritty"
+      },
+      {
+        "name": "Baking powder",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Salt",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Sugar",
+        "amount": "2",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Eggs",
+        "amount": "2",
+        "unit": "large",
+        "notes": "separated"
+      },
+      {
+        "name": "Whole milk",
+        "amount": "1 3/4",
+        "unit": "cups",
+        "notes": null
+      },
+      {
+        "name": "Butter",
+        "amount": "1/2",
+        "unit": "cup (1 stick)",
+        "notes": "melted and slightly cooled"
+      },
+      {
+        "name": "Vanilla extract",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      }
+    ],
+    "steps": [
+      "Mill Soft White Wheat on the finest notch, passing twice if gritty. Whisk flour, baking powder, salt, and sugar in a large bowl.",
+      "Separate the eggs and incorporate the wet ingredients into the dry ingredients, folding in the whipped egg whites for lightness. Note that freshly milled flour is thirstier than store-bought, so the batter will appear thick initially.",
+      "Cook in a preheated, lightly greased waffle iron according to manufacturer directions until crisp and golden brown."
+    ]
+  },
+  {
+    "title": "Healthy Cottage Cheese & Oat Pancakes (Standard & Egg-Free)",
+    "description": "High-protein, high-fiber blender pancakes made with rolled oats, cottage cheese, and chocolate chips, with both standard and egg-free versions.",
+    "servings": 3,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 10,
+    "category": "Breakfast",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "breakfast",
+      "pancakes",
+      "high-protein",
+      "high-fiber",
+      "oats",
+      "cottage cheese"
+    ],
+    "notes": "Yield: 6 to 8 pancakes (Standard) or 6 pancakes (Egg-Free).\n\nEgg-Free Version (6 Pancakes):\nIngredients: 1 cup rolled or quick oats, 1/2 cup all-purpose flour, 1/2 cup cottage cheese, 3/4 cup milk (plus splash if needed), 1 tbsp sugar, 2 tsp baking powder, 1 tsp vanilla extract (optional), handful of chocolate chips.\nMethod: Pulse oats in a blender into coarse flour, then whisk with flour, sugar, and baking powder. Blend cottage cheese and milk until smooth. Stir wet into dry until just combined, fold in chocolate chips, and cook over medium-low heat.",
+    "ingredients": [
+      {
+        "name": "Rolled or quick oats",
+        "amount": "1",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Cottage cheese",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Eggs",
+        "amount": "2",
+        "unit": "large",
+        "notes": "omit for egg-free version in notes"
+      },
+      {
+        "name": "Milk",
+        "amount": "1/4",
+        "unit": "cup",
+        "notes": "plus splash if needed"
+      },
+      {
+        "name": "Sugar, honey, or maple syrup",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Baking powder",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Salt",
+        "amount": "1",
+        "unit": "pinch",
+        "notes": null
+      },
+      {
+        "name": "Chocolate chips",
+        "amount": "1",
+        "unit": "handful",
+        "notes": null
+      }
+    ],
+    "steps": [
+      "Blend oats, cottage cheese, eggs, milk, sugar, baking powder, and salt until completely smooth.",
+      "Fold in chocolate chips by hand.",
+      "Cook 1/4 cup portions on a greased medium-low skillet for 2 to 3 minutes per side until bubbles form and edges set."
+    ]
+  },
+  {
+    "title": "High-Protein \"Hobbit-Hole\" Split-Wheel Scones",
+    "description": "Greek yogurt high-protein scones baked as one split wheel yielding four savory Apple Cheddar scones and four sweet Blueberry scones.",
+    "servings": 8,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 22,
+    "category": "Breakfast",
+    "cuisine": "British",
+    "difficulty": "medium",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "breakfast",
+      "scones",
+      "high-protein",
+      "greek yogurt",
+      "baking",
+      "apple cheddar",
+      "blueberry"
+    ],
+    "notes": "Yield: 1 wheel (8 scones: 4 Apple Cheddar and 4 Blueberry). For a full 8-scone Apple Cheddar wheel, use 110g cheddar and 150g squeezed apple.\n\nMacros: Apple Cheddar ~241 kcal (10.4g protein, 3.1g fiber); Blueberry ~200 kcal (7g protein, 3.1g fiber).\nSavory Spread: Whisk 150g cottage cheese with 50g Greek yogurt, salt, pepper, and chopped green onions.",
+    "ingredients": [
+      {
+        "name": "All-purpose flour",
+        "amount": "125",
+        "unit": "g",
+        "notes": "master dough base"
+      },
+      {
+        "name": "Oat flour or fine-milled Soft White Wheat",
+        "amount": "90",
+        "unit": "g",
+        "notes": "master dough base"
+      },
+      {
+        "name": "Baking powder",
+        "amount": "12",
+        "unit": "g (approx. 1 tbsp)",
+        "notes": "master dough base"
+      },
+      {
+        "name": "Salt",
+        "amount": "3",
+        "unit": "g (approx. 1/2 tsp)",
+        "notes": "master dough base"
+      },
+      {
+        "name": "Cold unsalted butter",
+        "amount": "42",
+        "unit": "g (3 tbsp)",
+        "notes": "cubed"
+      },
+      {
+        "name": "Plain non-fat Greek yogurt",
+        "amount": "245",
+        "unit": "g (approx. 1 cup)",
+        "notes": "master dough base"
+      },
+      {
+        "name": "Ground flaxseed",
+        "amount": "14",
+        "unit": "g (2 tbsp)",
+        "notes": "optional, for fiber"
+      },
+      {
+        "name": "Shredded sharp white cheddar",
+        "amount": "55",
+        "unit": "g",
+        "notes": "Side A: Apple Cheddar"
+      },
+      {
+        "name": "Peeled, grated apple",
+        "amount": "75",
+        "unit": "g",
+        "notes": "squeezed dry in paper towels; Side A: Apple Cheddar"
+      },
+      {
+        "name": "Dried sage or thyme and black pepper",
+        "amount": "1",
+        "unit": "pinch",
+        "notes": "Side A: Apple Cheddar"
+      },
+      {
+        "name": "Frozen blueberries",
+        "amount": "75",
+        "unit": "g",
+        "notes": "Side B: Blueberry"
+      },
+      {
+        "name": "Honey or maple syrup",
+        "amount": "20",
+        "unit": "g",
+        "notes": "Side B: Blueberry"
+      },
+      {
+        "name": "Lemon zest",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "optional; Side B: Blueberry"
+      }
+    ],
+    "steps": [
+      "Preheat oven to 400F (200C) and line a baking sheet with parchment paper.",
+      "Using the KitchenAid paddle attachment on Speed 2, mix dry ingredients and cold cubed butter for 1 to 2 minutes until pea-sized crumbs form.",
+      "Add Greek yogurt (and optional flaxseed) and mix on Speed 1 just until a shaggy dough forms. Do not overmix.",
+      "Divide dough in half. Gently fold Apple Cheddar mix-ins into one half and Blueberry mix-ins into the other.",
+      "Pat each half into a semi-circle on a floured surface, press the flat edges together into one 1-inch-thick wheel, and cut into 8 wedges.",
+      "Separate wedges slightly on the baking sheet and bake 18 to 22 minutes until golden brown."
+    ]
+  },
+  {
+    "title": "Bacon, Spinach, Swiss & Gruyère Quiche (Overnight Ready)",
+    "description": "Savory 9-inch quiche loaded with crisp bacon, sautéed onion, bell pepper, spinach, and melted Swiss and Gruyère cheeses that reheats well overnight.",
+    "servings": 8,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 55,
+    "category": "Breakfast",
+    "cuisine": "French",
+    "difficulty": "medium",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "breakfast",
+      "brunch",
+      "quiche",
+      "bacon",
+      "make-ahead"
+    ],
+    "notes": "Yield: One 9-inch quiche (6 to 8 slices). Can be substituted with 1 1/2 to 2 cups mozzarella (increase salt to 1/2 tsp if using mozzarella). Optional: pinch of ground nutmeg or 1/4 tsp Dijon mustard; hot honey drizzle to serve. Make ahead: cool completely, cover, and refrigerate overnight; reheat covered at 325F for 20 to 25 minutes.",
+    "ingredients": [
+      {
+        "name": "Refrigerated 9-inch pie crust",
+        "amount": "1",
+        "unit": "crust",
+        "notes": "e.g., Pillsbury"
+      },
+      {
+        "name": "Bacon",
+        "amount": "1",
+        "unit": "lb",
+        "notes": "cooked crisp and crumbled"
+      },
+      {
+        "name": "Yellow onion",
+        "amount": "1/2 to 1",
+        "unit": "whole",
+        "notes": "diced"
+      },
+      {
+        "name": "Bell pepper",
+        "amount": "1",
+        "unit": "whole",
+        "notes": "diced"
+      },
+      {
+        "name": "Fresh baby spinach",
+        "amount": "1-2",
+        "unit": "cups",
+        "notes": null
+      },
+      {
+        "name": "Shredded Swiss cheese",
+        "amount": "3/4",
+        "unit": "cup",
+        "notes": "or substitute mozzarella"
+      },
+      {
+        "name": "Shredded Gruyère cheese",
+        "amount": "3/4",
+        "unit": "cup",
+        "notes": "or substitute mozzarella"
+      },
+      {
+        "name": "Eggs",
+        "amount": "4",
+        "unit": "large",
+        "notes": null
+      },
+      {
+        "name": "Whole milk or half-and-half",
+        "amount": "1 1/3",
+        "unit": "cups",
+        "notes": null
+      },
+      {
+        "name": "Salt",
+        "amount": "1/4",
+        "unit": "tsp",
+        "notes": "use 1/2 tsp if using mozzarella"
+      },
+      {
+        "name": "Black pepper",
+        "amount": "1/4",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Ground nutmeg or Dijon mustard",
+        "amount": "1/4",
+        "unit": "tsp",
+        "notes": "optional (use a pinch if nutmeg)"
+      },
+      {
+        "name": "Hot honey",
+        "amount": "to taste",
+        "unit": null,
+        "notes": "optional drizzle to serve"
+      }
+    ],
+    "steps": [
+      "Blind-Bake Crust: Preheat oven to 375F (190C). Press crust into a 9-inch pie dish, prick bottom with a fork, and bake empty for 10 minutes. Cool slightly.",
+      "Sauté Fillings: Crisp bacon in a skillet and drain. In 1 tbsp bacon drippings, sauté onion and bell pepper for 3 to 4 minutes until soft. Toss in spinach for 1 minute until wilted; remove from heat.",
+      "Assemble: Scatter bacon, veggies, and 1 cup of cheese into the crust. Whisk eggs, milk, salt, pepper, and optional nutmeg or Dijon; pour over fillings and top with remaining 1/2 cup cheese.",
+      "Bake and Rest: Bake at 375F for 40 to 45 minutes until edges are golden and center has a slight firm jiggle. Rest 10 to 15 minutes before slicing, or cool completely, cover, and refrigerate overnight (reheat covered at 325F for 20 to 25 minutes). Drizzle with hot honey to serve."
+    ]
+  },
+  {
+    "title": "Marry Me Chicken Pasta",
+    "description": "Pan-seared seasoned chicken breasts and al dente pasta tossed in a glossy sun-dried tomato, garlic, cream, and Parmesan sauce.",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "category": "Main Course",
+    "cuisine": "Italian-American",
+    "difficulty": "medium",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dinner",
+      "chicken",
+      "pasta",
+      "sun-dried tomatoes",
+      "creamy",
+      "skillet"
+    ],
+    "notes": "Cook in a large skillet or Dutch oven. Optional additions: 1 tbsp tomato paste and 1 to 2 cups baby spinach or fresh basil.",
+    "ingredients": [
+      {
+        "name": "Boneless, skinless chicken breasts",
+        "amount": "1 to 1.5",
+        "unit": "lbs",
+        "notes": "thin cutlets or 1-inch cubes"
+      },
+      {
+        "name": "Pasta (penne, rigatoni, bowtie, fettuccine, or spaghetti)",
+        "amount": "10-12",
+        "unit": "oz",
+        "notes": null
+      },
+      {
+        "name": "Oil-packed sun-dried tomatoes",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": "drained and chopped"
+      },
+      {
+        "name": "Heavy cream",
+        "amount": "1",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Chicken broth or reserved pasta water",
+        "amount": "3/4 to 1",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Freshly grated Parmesan",
+        "amount": "1/2 to 3/4",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Shredded mozzarella",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": "optional"
+      },
+      {
+        "name": "Garlic",
+        "amount": "3-4",
+        "unit": "cloves",
+        "notes": "minced"
+      },
+      {
+        "name": "Yellow onion",
+        "amount": "1/2",
+        "unit": "medium",
+        "notes": "finely diced, optional"
+      },
+      {
+        "name": "Olive oil or sun-dried tomato oil",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Butter",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Italian seasoning",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Garlic powder",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Smoked paprika",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": "optional"
+      },
+      {
+        "name": "Crushed red pepper flakes",
+        "amount": "1/4-1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Kosher salt and black pepper",
+        "amount": "to taste",
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "Tomato paste",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "optional"
+      },
+      {
+        "name": "Baby spinach or fresh basil",
+        "amount": "1-2",
+        "unit": "cups",
+        "notes": "optional"
+      }
+    ],
+    "steps": [
+      "Boil pasta in salted water until 1 minute shy of al dente. Reserve 3/4 cup pasta water before draining.",
+      "Pat chicken dry and season with salt, pepper, Italian seasoning, garlic powder, and paprika. Sear in 1 tbsp oil and 1 tbsp butter over medium-high heat (3 to 4 minutes per side, or 5 to 6 minutes cubed) until 165F. Set aside.",
+      "Over medium heat, sauté optional onion 3 minutes, then stir in garlic and red pepper flakes for 30 to 45 seconds.",
+      "Deglaze with chicken broth, then stir in heavy cream and sun-dried tomatoes. Simmer 3 to 4 minutes until slightly thickened.",
+      "Drop heat to low and whisk in Parmesan (and mozzarella) until glossy. Fold in chicken, pasta, and spinach or basil for 1 to 2 minutes, loosening with pasta water if needed."
+    ]
+  },
+  {
+    "title": "Creamy Tuscan Chicken & Gnocchi (Two Versions)",
+    "description": "Pillow-soft potato gnocchi and seared chicken breast in a sun-dried tomato and Parmesan cream sauce, with notes for a lighter one-pot variation.",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 25,
+    "category": "Main Course",
+    "cuisine": "Italian",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dinner",
+      "chicken",
+      "gnocchi",
+      "tuscan",
+      "sun-dried tomatoes",
+      "creamy"
+    ],
+    "notes": "Total Active Time: 35 to 40 min.\n\nVersion 2 (Lighter One-Pot): Use 1 lb potato gnocchi + 1 lb diced chicken breast, 1/3 cup heavy cream + 1 to 1 1/2 cups chicken broth (instead of 1 cup cream), olive oil + 1/2 cup grated Parmesan, 1 medium diced onion, 3 to 4 cloves garlic, 1/2 cup sun-dried tomatoes, 1 1/2 cups baby spinach, and salt and black pepper.",
+    "ingredients": [
+      {
+        "name": "Potato gnocchi",
+        "amount": "1",
+        "unit": "lb",
+        "notes": null
+      },
+      {
+        "name": "Chicken breast",
+        "amount": "1",
+        "unit": "lb",
+        "notes": "diced"
+      },
+      {
+        "name": "Heavy cream",
+        "amount": "1",
+        "unit": "cup",
+        "notes": "Version 1 (or 1/3 cup cream + 1 to 1 1/2 cups broth for Version 2)"
+      },
+      {
+        "name": "Butter",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Olive oil",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Parmesan cheese",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": "grated"
+      },
+      {
+        "name": "Onion",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": "chopped"
+      },
+      {
+        "name": "Garlic",
+        "amount": "3-4",
+        "unit": "cloves",
+        "notes": "minced"
+      },
+      {
+        "name": "Sun-dried tomatoes",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": "chopped"
+      },
+      {
+        "name": "Fresh basil",
+        "amount": "to taste",
+        "unit": null,
+        "notes": "chopped, for garnish"
+      },
+      {
+        "name": "Italian seasoning",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Smoked paprika",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Garlic powder",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Salt",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Red pepper flakes",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      }
+    ],
+    "steps": [
+      "Boil gnocchi in salted water until they float (2 to 3 minutes). Reserve 1/2 cup pasta water and drain.",
+      "Sear seasoned chicken in 1 tbsp olive oil and 1 tbsp butter in a Dutch oven for 5 to 7 minutes; transfer to a plate.",
+      "Sauté onion 2 to 3 minutes, add garlic for 30 to 45 seconds, then pour in 1 cup heavy cream and sun-dried tomatoes. Simmer 3 to 4 minutes.",
+      "On low heat, whisk in Parmesan (use reserved water if too thick). Fold in chicken and gnocchi for 1 to 2 minutes; garnish with fresh basil."
+    ]
+  },
+  {
+    "title": "One-Pan Pesto Gnocchi Chicken Bake",
+    "description": "Cast iron skillet dinner combining seared chicken, uncooked potato gnocchi, basil pesto, and bubbly baked mozzarella and Parmesan.",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 25,
+    "category": "Main Course",
+    "cuisine": "Italian",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dinner",
+      "one-pan",
+      "cast iron",
+      "pesto",
+      "gnocchi",
+      "chicken"
+    ],
+    "notes": "Bake in a cast iron skillet at 400F for 15 to 20 minutes (broil 2 minutes for extra browning).",
+    "ingredients": [
+      {
+        "name": "Chicken breast or thighs",
+        "amount": "1",
+        "unit": "lb",
+        "notes": "cut into bite-sized pieces"
+      },
+      {
+        "name": "Potato gnocchi",
+        "amount": "16",
+        "unit": "oz",
+        "notes": "1 package, uncooked, shelf-stable or refrigerated"
+      },
+      {
+        "name": "Basil pesto",
+        "amount": "1/2 to 3/4",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Chicken broth or heavy cream",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Shredded mozzarella",
+        "amount": "1",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Grated Parmesan",
+        "amount": "1/4",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Olive oil",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "for searing"
+      },
+      {
+        "name": "Fresh baby spinach or cherry tomatoes",
+        "amount": "2",
+        "unit": "cups",
+        "notes": "optional"
+      },
+      {
+        "name": "Salt, pepper, and red pepper flakes",
+        "amount": "to taste",
+        "unit": null,
+        "notes": null
+      }
+    ],
+    "steps": [
+      "Preheat oven to 400F. Heat olive oil in a cast iron skillet over medium-high heat, season chicken with salt and pepper, and sear until golden brown.",
+      "Turn off heat. Stir uncooked gnocchi, pesto, broth or cream, and optional spinach or tomatoes into the skillet until evenly coated.",
+      "Top evenly with mozzarella and Parmesan. Bake 15 to 20 minutes until gnocchi is tender and cheese is bubbly (broil 2 minutes for extra browning). Rest 5 minutes before serving."
+    ]
+  },
+  {
+    "title": "Tuscan Chicken & Sundried Tomato Pesto Spaghetti",
+    "description": "Fast 30-minute weeknight spaghetti with seared diced chicken, sautéed onion and garlic, and emulsified Rao's sundried tomato pesto.",
+    "servings": 4,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 20,
+    "category": "Main Course",
+    "cuisine": "Italian",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dinner",
+      "pasta",
+      "spaghetti",
+      "chicken",
+      "pesto",
+      "weeknight"
+    ],
+    "notes": "Serves 3 to 4. Optional creamy boost: 2 to 3 tbsp heavy cream (or 1/2 cup blended cottage cheese), grated Parmesan, and fresh spinach.",
+    "ingredients": [
+      {
+        "name": "Chicken breast",
+        "amount": "1.21",
+        "unit": "lb",
+        "notes": "diced"
+      },
+      {
+        "name": "Spaghetti noodles",
+        "amount": "8-10",
+        "unit": "oz",
+        "notes": "reserve 3/4 cup pasta water"
+      },
+      {
+        "name": "Rao's Sundried Tomato Pesto",
+        "amount": "6.7",
+        "unit": "oz",
+        "notes": "1 jar"
+      },
+      {
+        "name": "Yellow onion",
+        "amount": "1/2 to 1",
+        "unit": "whole",
+        "notes": "finely diced"
+      },
+      {
+        "name": "Garlic",
+        "amount": "1-2",
+        "unit": "cloves",
+        "notes": "minced"
+      },
+      {
+        "name": "Olive oil or butter",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Italian seasoning or garlic powder",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Salt, black pepper, and red pepper flakes",
+        "amount": "to taste",
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "Heavy cream or blended cottage cheese",
+        "amount": "2-3",
+        "unit": "tbsp",
+        "notes": "optional (use 1/2 cup if cottage cheese)"
+      },
+      {
+        "name": "Grated Parmesan and fresh spinach",
+        "amount": "to taste",
+        "unit": null,
+        "notes": "optional"
+      }
+    ],
+    "steps": [
+      "Boil spaghetti until 1 to 2 minutes shy of al dente; reserve 3/4 cup pasta water and drain.",
+      "Season and sear diced chicken in olive oil over medium-high heat for 5 to 7 minutes until 165F; transfer to a plate.",
+      "Sauté onion 3 to 4 minutes over medium heat; add garlic for 30 seconds.",
+      "Lower heat to low, stir in the jar of Rao's pesto and 1/4 to 1/3 cup pasta water to emulsify. Toss in chicken and spaghetti for 1 to 2 minutes, adding extra pasta water as needed."
+    ]
+  },
+  {
+    "title": "Blackened Chicken Alfredo (With Fresh Pasta)",
+    "description": "Cast iron blackened chicken sliced over tender fresh pasta coated in a rich butter, garlic, heavy cream, and freshly shredded Parmesan Alfredo sauce.",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 20,
+    "category": "Main Course",
+    "cuisine": "Italian-American",
+    "difficulty": "medium",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dinner",
+      "chicken",
+      "alfredo",
+      "fresh pasta",
+      "blackened",
+      "cast iron"
+    ],
+    "notes": "Uses approximately 0.7 lb fresh pasta and 6 oz freshly shredded Parmesan.",
+    "ingredients": [
+      {
+        "name": "Chicken breasts or thighs",
+        "amount": "1 to 1.5",
+        "unit": "lbs",
+        "notes": null
+      },
+      {
+        "name": "Oil or melted butter",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "for coating chicken"
+      },
+      {
+        "name": "Smoked paprika",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "blackening seasoning"
+      },
+      {
+        "name": "Garlic powder",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "blackening seasoning"
+      },
+      {
+        "name": "Onion powder",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "blackening seasoning"
+      },
+      {
+        "name": "Dried oregano",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": "blackening seasoning"
+      },
+      {
+        "name": "Dried thyme",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": "blackening seasoning"
+      },
+      {
+        "name": "Cayenne pepper",
+        "amount": "1/4-1/2",
+        "unit": "tsp",
+        "notes": "blackening seasoning"
+      },
+      {
+        "name": "Salt",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": "for chicken, plus more for sauce"
+      },
+      {
+        "name": "Black pepper",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": "for chicken, plus more for sauce"
+      },
+      {
+        "name": "Butter",
+        "amount": "4",
+        "unit": "tbsp (1/2 stick)",
+        "notes": "for Alfredo sauce"
+      },
+      {
+        "name": "Garlic",
+        "amount": "3-4",
+        "unit": "cloves",
+        "notes": "minced, for sauce"
+      },
+      {
+        "name": "Heavy cream",
+        "amount": "1 1/2",
+        "unit": "cups",
+        "notes": "for sauce"
+      },
+      {
+        "name": "Freshly shredded Parmesan",
+        "amount": "6",
+        "unit": "oz",
+        "notes": "for sauce"
+      },
+      {
+        "name": "Fresh pasta",
+        "amount": "0.7",
+        "unit": "lb",
+        "notes": "reserve 1/2 cup pasta water"
+      },
+      {
+        "name": "Nutmeg",
+        "amount": "1",
+        "unit": "pinch",
+        "notes": "for sauce"
+      }
+    ],
+    "steps": [
+      "Mix smoked paprika, garlic powder, onion powder, oregano, thyme, cayenne, salt, and black pepper. Coat chicken in oil, dredge in the seasoning blend, and sear in a hot cast iron skillet 5 to 7 minutes per side until 165F. Rest 5 minutes before slicing.",
+      "For the Alfredo sauce, melt 4 tbsp butter over medium-low heat and sauté minced garlic for 1 minute.",
+      "Pour in heavy cream and simmer 3 to 4 minutes. Drop heat to low and whisk in Parmesan, black pepper, salt to taste, and a pinch of nutmeg until smooth.",
+      "Boil fresh pasta for 2 to 3 minutes, drain while reserving 1/2 cup pasta water, toss pasta into the sauce with 1 to 2 tbsp pasta water, and top with sliced blackened chicken."
+    ]
+  },
+  {
+    "title": "Honey-Balsamic Stovetop Chicken Thighs",
+    "description": "Crispy-skinned or boneless chicken thighs seared on the stovetop and finished in a syrupy honey, balsamic vinegar, Dijon, and garlic glaze.",
+    "servings": 3,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 20,
+    "category": "Main Course",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dinner",
+      "chicken thighs",
+      "balsamic",
+      "honey",
+      "stovetop",
+      "quick"
+    ],
+    "notes": "Serves 2 to 4. Works with bone-in skin-on thighs (cold skillet start for crisp skin) or boneless thighs (hot oil sear).",
+    "ingredients": [
+      {
+        "name": "Chicken thighs",
+        "amount": "1.5",
+        "unit": "lbs",
+        "notes": "bone-in skin-on, or boneless"
+      },
+      {
+        "name": "Balsamic vinegar",
+        "amount": "3",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Honey",
+        "amount": "2",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Dijon mustard",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Garlic",
+        "amount": "2",
+        "unit": "cloves",
+        "notes": "minced"
+      },
+      {
+        "name": "Kosher salt and black pepper",
+        "amount": "to taste",
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "Olive oil",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "for boneless thighs"
+      }
+    ],
+    "steps": [
+      "Pat thighs dry and season generously with salt and pepper. Whisk balsamic, honey, Dijon, and garlic in a small bowl.",
+      "For skin-on thighs, place skin-side down in a cold skillet, turn to medium-high, and sear 8 to 10 minutes until crisp. For boneless thighs, sear in hot oil 5 to 6 minutes per side.",
+      "Flip and cook 5 to 7 minutes until 165F. Pour glaze into the skillet and simmer 2 to 3 minutes, spooning over chicken until syrupy."
+    ]
+  },
+  {
+    "title": "Orange Chicken (Better Than Takeout)",
+    "description": "Crisp fried boneless chicken thigh pieces tossed in a bright, sweet-and-tangy fresh orange juice, ginger, garlic, soy, and brown sugar glaze.",
+    "servings": 4,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 20,
+    "category": "Main Course",
+    "cuisine": "Asian-American",
+    "difficulty": "medium",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dinner",
+      "chicken",
+      "orange chicken",
+      "fried",
+      "takeout copycat"
+    ],
+    "notes": "Fry in batches so the oil holds near 350F (175C) and the coating stays crisp.",
+    "ingredients": [
+      {
+        "name": "Boneless, skinless chicken thighs",
+        "amount": "1.5",
+        "unit": "lbs",
+        "notes": "cut into 1-inch pieces"
+      },
+      {
+        "name": "Egg",
+        "amount": "1",
+        "unit": "large",
+        "notes": "beaten"
+      },
+      {
+        "name": "Cornstarch",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": "for coating, plus 1 tbsp for slurry"
+      },
+      {
+        "name": "All-purpose flour",
+        "amount": "1/4",
+        "unit": "cup",
+        "notes": "for coating"
+      },
+      {
+        "name": "Vegetable or canola oil",
+        "amount": "as needed",
+        "unit": null,
+        "notes": "2 inches deep for frying, plus 1 tbsp for sauce"
+      },
+      {
+        "name": "Fresh ginger",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "minced"
+      },
+      {
+        "name": "Garlic",
+        "amount": "2",
+        "unit": "cloves",
+        "notes": "minced"
+      },
+      {
+        "name": "Red chili flakes",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": "optional"
+      },
+      {
+        "name": "Fresh orange juice",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Orange zest",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Soy sauce",
+        "amount": "2",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Rice vinegar",
+        "amount": "1/4",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Brown sugar",
+        "amount": "1/3",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Water",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "whisked with 1 tbsp cornstarch for slurry"
+      }
+    ],
+    "steps": [
+      "Toss chicken in beaten egg, then dredge in whisked 1/2 cup cornstarch and 1/4 cup flour.",
+      "Fry in 2 inches of 350F (175C) oil in batches for 3 to 5 minutes until golden and crispy; drain on a rack.",
+      "Sauté ginger, garlic, and chili flakes in 1 tbsp oil for 30 seconds. Add orange juice, zest, soy sauce, vinegar, and brown sugar; bring to a gentle boil.",
+      "Whisk in the cornstarch slurry (1 tbsp cornstarch + 1 tbsp water) and simmer 1 to 2 minutes until syrupy, then toss with crispy chicken."
+    ]
+  },
+  {
+    "title": "Crispy Oven-Baked Chicken Wings (3 Flavors)",
+    "description": "Large batch of oven-baked chicken wings roasted crisp on wire racks and finished in three flavors: Buffalo, Garlic Parmesan, and Kinder Lemon Chicken.",
+    "servings": 8,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 55,
+    "category": "Main Course",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "chicken wings",
+      "baked",
+      "game day",
+      "buffalo",
+      "garlic parmesan",
+      "lemon pepper"
+    ],
+    "notes": "Uses 6.5 to 7.5 lbs wings (3 packs, ~2 to 2.5 lbs each). Side note: add frozen tots or fries on a lower rack for the final 20 to 25 minutes.",
+    "ingredients": [
+      {
+        "name": "Chicken wings",
+        "amount": "3",
+        "unit": "packs (~2-2.5 lbs each)",
+        "notes": "6.5 to 7.5 lbs total"
+      },
+      {
+        "name": "Primal Kitchen Buffalo Sauce",
+        "amount": "to taste",
+        "unit": null,
+        "notes": "warmed; for Pack 1"
+      },
+      {
+        "name": "Buffalo Wild Wings Garlic Parm Sauce",
+        "amount": "to taste",
+        "unit": null,
+        "notes": "warmed; for Pack 2"
+      },
+      {
+        "name": "Neutral oil",
+        "amount": "2-3",
+        "unit": "tbsp",
+        "notes": "1 to 2 tbsp for crisp coat on Packs 1 & 2, plus 1 tbsp for Pack 3"
+      },
+      {
+        "name": "Kinder Lemon Chicken seasoning",
+        "amount": "2-3",
+        "unit": "tbsp",
+        "notes": "for Pack 3, applied before baking"
+      },
+      {
+        "name": "Salt",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "crisp coat for Packs 1 & 2"
+      },
+      {
+        "name": "Aluminum-free baking powder or cornstarch",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "crisp coat for Packs 1 & 2"
+      }
+    ],
+    "steps": [
+      "Pat wings completely dry. Toss Packs 1 and 2 in the crisp coat (1 to 2 tbsp neutral oil, 1 tsp salt, and 1 tbsp aluminum-free baking powder or cornstarch); toss Pack 3 in 1 tbsp oil and Kinder Lemon Chicken seasoning.",
+      "Arrange in a single layer on wire racks over rimmed baking sheets. Bake at 425F (220C) for 45 to 55 minutes, flipping at 25 minutes.",
+      "Optionally add frozen tots or fries on a lower rack for the final 20 to 25 minutes. Toss Packs 1 and 2 in their warmed sauces in separate bowls and serve alongside Pack 3."
+    ]
+  },
+  {
+    "title": "Slow-Cooker Fajita Chicken Bowls",
+    "description": "Hands-off crockpot chicken breasts cooked with bell peppers, onion, diced tomatoes, lime, and homemade taco seasoning for build-your-own fajita bowls.",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 360,
+    "category": "Main Course",
+    "cuisine": "Tex-Mex",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dinner",
+      "slow cooker",
+      "crockpot",
+      "chicken",
+      "fajita",
+      "bowls"
+    ],
+    "notes": "Crockpot timing: 5 to 6 hours on LOW or 3 to 4 hours on HIGH. Bowl fixings: cilantro-lime rice, cumin-seasoned black beans, blistered or charred corn, Greek yogurt or sour cream, cotija or feta, and avocado.",
+    "ingredients": [
+      {
+        "name": "Whole boneless, skinless chicken breasts",
+        "amount": "1.5 to 2",
+        "unit": "lbs",
+        "notes": null
+      },
+      {
+        "name": "Bell peppers",
+        "amount": "2",
+        "unit": "whole",
+        "notes": "sliced"
+      },
+      {
+        "name": "Yellow onion",
+        "amount": "1",
+        "unit": "large",
+        "notes": "sliced"
+      },
+      {
+        "name": "Diced tomatoes",
+        "amount": "14.5",
+        "unit": "oz",
+        "notes": "1 can, undrained"
+      },
+      {
+        "name": "Fresh lime",
+        "amount": "1",
+        "unit": "whole",
+        "notes": "juiced"
+      },
+      {
+        "name": "Chili powder",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "taco seasoning"
+      },
+      {
+        "name": "Ground cumin",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "taco seasoning"
+      },
+      {
+        "name": "Garlic powder",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "taco seasoning"
+      },
+      {
+        "name": "Onion powder",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "taco seasoning"
+      },
+      {
+        "name": "Smoked paprika",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": "taco seasoning"
+      },
+      {
+        "name": "Dried oregano",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": "taco seasoning"
+      },
+      {
+        "name": "Kosher salt",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": "taco seasoning"
+      },
+      {
+        "name": "Black pepper",
+        "amount": "1/4",
+        "unit": "tsp",
+        "notes": "taco seasoning"
+      },
+      {
+        "name": "Bowl fixings (cilantro-lime rice, black beans, charred corn, sour cream or Greek yogurt, cotija or feta, avocado)",
+        "amount": "to taste",
+        "unit": null,
+        "notes": "for serving"
+      }
+    ],
+    "steps": [
+      "Layer sliced onion and bell peppers on the bottom of the slow cooker. Lay chicken on top and coat both sides with the combined taco seasoning spices.",
+      "Pour undrained diced tomatoes and lime juice over chicken. Cook on LOW 5 to 6 hours or HIGH 3 to 4 hours until chicken reaches 165F.",
+      "Shred chicken with two forks, return to pot, toss with soft veggies and juices, and serve over cilantro-lime rice with toppings."
+    ]
+  },
+  {
+    "title": "Quick 5-Minute Taco Seasoning for Chicken",
+    "description": "Balanced homemade pantry taco spice blend proportioned for 1 to 1.5 lbs of chicken, usable as a dry rub or quick skillet glaze.",
+    "servings": 4,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 0,
+    "category": "Sauce & Seasoning",
+    "cuisine": "Tex-Mex",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "seasoning",
+      "spice blend",
+      "taco",
+      "chicken",
+      "quick"
+    ],
+    "notes": "Yield: Enough for 1 to 1.5 lbs chicken.",
+    "ingredients": [
+      {
+        "name": "Chili powder",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Ground cumin",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Garlic powder",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Onion powder",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Smoked paprika",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Dried oregano",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Salt",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Black pepper",
+        "amount": "1/4",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Cayenne or red pepper flakes",
+        "amount": "1/4",
+        "unit": "tsp",
+        "notes": "optional"
+      }
+    ],
+    "steps": [
+      "Whisk chili powder, ground cumin, garlic powder, onion powder, smoked paprika, dried oregano, salt, black pepper, and optional cayenne together in a small bowl.",
+      "For a dry rub, pat 1 to 1.5 lbs chicken dry, coat lightly in oil, and toss with the seasoning before cooking.",
+      "For a skillet glaze, cook diced chicken through, then add the seasoning plus 2 to 3 tbsp water or broth and simmer 2 minutes."
+    ]
+  },
+  {
+    "title": "Honey-Chipotle Pulled Chicken Sliders",
+    "description": "Sweet and smoky pulled chicken cooked in chipotle peppers, honey, tomato paste, and apple cider vinegar, served on Hawaiian rolls with cilantro-lime slaw.",
+    "servings": 6,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 240,
+    "category": "Main Course",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dinner",
+      "sliders",
+      "chicken",
+      "slow cooker",
+      "instant pot",
+      "chipotle"
+    ],
+    "notes": "Uses 2 lbs chicken. Works in a slow cooker (Low 4 to 5 hrs or High 2 to 3 hrs), Instant Pot (Manual/High Pressure 12 mins + quick release), or stovetop (simmer sauce 5 mins and toss with rotisserie chicken).",
+    "ingredients": [
+      {
+        "name": "Boneless, skinless chicken breasts or thighs",
+        "amount": "2",
+        "unit": "lbs",
+        "notes": null
+      },
+      {
+        "name": "Chipotle peppers in adobo sauce",
+        "amount": "2-3",
+        "unit": "tbsp",
+        "notes": "finely minced, with sauce"
+      },
+      {
+        "name": "Honey",
+        "amount": "3",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Low-sodium chicken broth",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Tomato paste",
+        "amount": "2",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Apple cider vinegar",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Garlic powder",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Smoked paprika",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Salt and black pepper",
+        "amount": "to taste",
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "Hawaiian rolls",
+        "amount": "12",
+        "unit": "rolls",
+        "notes": "for serving"
+      },
+      {
+        "name": "Mayo-free cilantro-lime cabbage slaw (shredded cabbage, cilantro, green onions, lime juice, salt)",
+        "amount": "to taste",
+        "unit": null,
+        "notes": "for topping"
+      }
+    ],
+    "steps": [
+      "Whisk chipotles, adobo sauce, honey, broth, tomato paste, vinegar, garlic powder, smoked paprika, salt, and black pepper.",
+      "Cook chicken with the sauce using your preferred method: Slow Cooker on Low 4 to 5 hours (or High 2 to 3 hours); Instant Pot on Manual/High Pressure for 12 minutes with quick release; or Stovetop by simmering the sauce 5 minutes and tossing with shredded rotisserie chicken.",
+      "Shred chicken, return to pot for 10 minutes to absorb sauce, and serve on Hawaiian rolls topped with mayo-free cilantro-lime cabbage slaw."
+    ]
+  },
+  {
+    "title": "Slow-Cooker Pulled Pork Butt (Rub & Crockpot Method)",
+    "description": "Fork-tender slow-cooked pork shoulder coated in a brown sugar, smoked paprika, chili, and oregano spice rub and braised low and slow.",
+    "servings": 8,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 660,
+    "category": "Main Course",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dinner",
+      "pork",
+      "pulled pork",
+      "slow cooker",
+      "crockpot",
+      "bbq"
+    ],
+    "notes": "Cook 10 to 12 hours on LOW until 200F to 205F internal temperature.",
+    "ingredients": [
+      {
+        "name": "Pork butt (pork shoulder)",
+        "amount": "1",
+        "unit": "roast",
+        "notes": "thick fat cap trimmed to 1/4 inch"
+      },
+      {
+        "name": "Brown sugar",
+        "amount": "2",
+        "unit": "tbsp",
+        "notes": "dry rub"
+      },
+      {
+        "name": "Kosher salt",
+        "amount": "2",
+        "unit": "tbsp",
+        "notes": "dry rub"
+      },
+      {
+        "name": "Smoked paprika",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "dry rub"
+      },
+      {
+        "name": "Chili powder",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "dry rub"
+      },
+      {
+        "name": "Garlic powder",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "dry rub"
+      },
+      {
+        "name": "Onion powder",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "dry rub"
+      },
+      {
+        "name": "Ground cumin",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "dry rub"
+      },
+      {
+        "name": "Dried Mexican oregano",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "dry rub"
+      },
+      {
+        "name": "Black pepper",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "dry rub"
+      },
+      {
+        "name": "Cayenne pepper",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": "optional; dry rub"
+      },
+      {
+        "name": "Beef broth, chicken broth, or light beer",
+        "amount": "1",
+        "unit": "cup",
+        "notes": "liquid base"
+      },
+      {
+        "name": "Apple cider vinegar or lime juice",
+        "amount": "2",
+        "unit": "tbsp",
+        "notes": "liquid base"
+      }
+    ],
+    "steps": [
+      "Pat pork butt dry and trim thick fat cap down to 1/4 inch. Mix all dry rub spices and press generously over all sides.",
+      "Pour broth (or beer) and vinegar (or lime juice) into crockpot, place pork fat-side up, cover, and cook on LOW for 10 to 12 hours until fork-tender (200F to 205F internal).",
+      "Discard large fat pieces, shred meat with two forks, and toss back into warm crockpot juices."
+    ]
+  },
+  {
+    "title": "Blackberry Bourbon Bacon Jam (For Gastropub Burgers)",
+    "description": "Sweet, smoky, glossy burger jam simmered with crisp thick-cut bacon, caramelized onions, blackberries, bourbon, brown sugar, and maple syrup.",
+    "servings": 6,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 30,
+    "category": "Sauce & Seasoning",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "condiment",
+      "jam",
+      "bacon",
+      "blackberry",
+      "bourbon",
+      "burgers"
+    ],
+    "notes": "Yield: Enough for 4 to 6 burgers. Serve on 80/20 smash burgers with sharp white cheddar, smoked gouda, or goat cheese and arugula.",
+    "ingredients": [
+      {
+        "name": "Thick-cut bacon",
+        "amount": "6-8",
+        "unit": "strips",
+        "notes": "chopped"
+      },
+      {
+        "name": "Yellow onion",
+        "amount": "1",
+        "unit": "medium",
+        "notes": "finely diced"
+      },
+      {
+        "name": "Garlic",
+        "amount": "2",
+        "unit": "cloves",
+        "notes": "minced"
+      },
+      {
+        "name": "Fresh or frozen blackberries",
+        "amount": "1",
+        "unit": "cup",
+        "notes": "roughly mashed"
+      },
+      {
+        "name": "Bourbon or Crown Blackberry",
+        "amount": "1/4",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Brown sugar",
+        "amount": "2",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Maple syrup or honey",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Apple cider vinegar",
+        "amount": "1 1/2",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Salt, black pepper, and cayenne or smoked paprika",
+        "amount": "1",
+        "unit": "pinch",
+        "notes": "to taste"
+      }
+    ],
+    "steps": [
+      "Fry bacon over medium heat until crisp (6 to 8 minutes); drain on paper towels. Leave 1 tbsp bacon grease in the skillet.",
+      "Caramelize diced onion over medium-low heat 8 to 10 minutes; stir in garlic for 1 minute.",
+      "Turn heat off momentarily, pour in bourbon, and scrape up browned bits. Return to medium-low and stir in blackberries, brown sugar, maple syrup, vinegar, seasonings, and bacon.",
+      "Simmer gently 10 to 12 minutes, stirring frequently, until glossy and sticky. Serve on 80/20 smash burgers with sharp white cheddar, smoked gouda, or goat cheese and arugula."
+    ]
+  },
+  {
+    "title": "Crispy Smash Dumpling Tacos",
+    "description": "Ginger-garlic seasoned ground pork or poultry smashed thin onto street tortillas, seared crisp in cast iron, and topped with pickled cucumber and chili-crisp mayo.",
+    "servings": 4,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 10,
+    "category": "Main Course",
+    "cuisine": "Asian Fusion",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dinner",
+      "tacos",
+      "dumpling",
+      "smash tacos",
+      "quick",
+      "cast iron"
+    ],
+    "notes": "Yield: 6 to 8 small tacos (3 to 4 servings).",
+    "ingredients": [
+      {
+        "name": "Ground pork, chicken, or lean turkey",
+        "amount": "1",
+        "unit": "lb",
+        "notes": "smash filling"
+      },
+      {
+        "name": "Green onions",
+        "amount": "3",
+        "unit": "stalks",
+        "notes": "minced, plus extra scallions for topping"
+      },
+      {
+        "name": "Garlic",
+        "amount": "2",
+        "unit": "cloves",
+        "notes": "grated"
+      },
+      {
+        "name": "Fresh ginger",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "grated"
+      },
+      {
+        "name": "Soy sauce or tamari",
+        "amount": "1 1/2",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Toasted sesame oil",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "White or black pepper",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Kosher salt",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": "plus pinch for cucumbers"
+      },
+      {
+        "name": "Street-taco flour tortillas or thin corn tortillas",
+        "amount": "6-8",
+        "unit": "tortillas",
+        "notes": null
+      },
+      {
+        "name": "Neutral high-heat oil",
+        "amount": "1-2",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Mayonnaise",
+        "amount": "1/3",
+        "unit": "cup",
+        "notes": "for drizzle"
+      },
+      {
+        "name": "Chili crisp",
+        "amount": "1-2",
+        "unit": "tbsp",
+        "notes": "for drizzle"
+      },
+      {
+        "name": "Lime juice",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "for drizzle"
+      },
+      {
+        "name": "Persian cucumber",
+        "amount": "1",
+        "unit": "whole",
+        "notes": "thinly sliced"
+      },
+      {
+        "name": "Rice vinegar",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "for quick-pickled cucumber"
+      }
+    ],
+    "steps": [
+      "Toss thinly sliced Persian cucumber with rice vinegar and a pinch of salt. Stir mayo, chili crisp, and lime juice together for the drizzle.",
+      "Gently mix ground meat, minced green onions, garlic, ginger, soy sauce, sesame oil, pepper, and salt with a fork. Spread an approximately 2 oz portion thinly edge-to-edge on one side of each tortilla.",
+      "Place tortillas meat-side down in an oiled medium-high cast iron skillet, pressing firmly with a spatula. Cook 2 1/2 to 3 minutes until browned and cooked through.",
+      "Flip tortilla-side down for 30 to 45 seconds to toast. Top with pickled cucumbers, chili-crisp mayo, and scallions."
+    ]
+  },
+  {
+    "title": "Homemade Beef Crunchwrap",
+    "description": "Layered skillet-seared flour tortilla packed with warm seasoned beef, beans, rice, sautéed peppers and onions, queso, a crispy tostada shell, and melted cheese.",
+    "servings": 1,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 5,
+    "category": "Main Course",
+    "cuisine": "Tex-Mex",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dinner",
+      "lunch",
+      "crunchwrap",
+      "beef",
+      "skillet",
+      "quick"
+    ],
+    "notes": "Skillet sear: 4 to 5 minutes total. Assembly order from bottom to top: seasoned beef, beans, rice, sautéed peppers and onions, warm queso, tostada shell, shredded cheese.",
+    "ingredients": [
+      {
+        "name": "Burrito-sized flour tortilla",
+        "amount": "1",
+        "unit": "tortilla",
+        "notes": "plus small extra piece to patch center gap if needed"
+      },
+      {
+        "name": "Warm seasoned beef",
+        "amount": "1",
+        "unit": "portion",
+        "notes": null
+      },
+      {
+        "name": "Beans",
+        "amount": "1",
+        "unit": "portion",
+        "notes": null
+      },
+      {
+        "name": "Rice",
+        "amount": "1",
+        "unit": "portion",
+        "notes": null
+      },
+      {
+        "name": "Sautéed peppers and onions",
+        "amount": "1",
+        "unit": "portion",
+        "notes": null
+      },
+      {
+        "name": "Warm queso",
+        "amount": "to taste",
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "Crispy tostada shell",
+        "amount": "1",
+        "unit": "shell",
+        "notes": null
+      },
+      {
+        "name": "Shredded cheese",
+        "amount": "to taste",
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "Light oil or cooking spray",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "for searing"
+      }
+    ],
+    "steps": [
+      "Layer onto the center of the tortilla in order: seasoned beef, beans, rice, sautéed peppers and onions, warm queso, crispy tostada shell, and shredded cheese.",
+      "Fold the bottom edge over the tostada and pleat clockwise in 5 to 6 overlapping folds into a snug hexagon, patching any center gap with a small tortilla piece.",
+      "Sear seam-side down in a lightly oiled medium-heat skillet for 2 to 3 minutes pressing gently, then flip and sear 2 minutes until golden and melted."
+    ]
+  },
+  {
+    "title": "Spanish \"La Bomba\" Venison & Chorizo Hot Pockets (With Shishito Peppers)",
+    "description": "High-protein Greek yogurt dough pockets stuffed with Spanish chorizo, ground venison, mashed Yukon Gold potatoes, Manchego, and a spicy Salsa Brava core, served with garlic alioli and blistered shishitos.",
+    "servings": 6,
+    "prepTimeMinutes": 35,
+    "cookTimeMinutes": 30,
+    "category": "Main Course",
+    "cuisine": "Spanish",
+    "difficulty": "medium",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dinner",
+      "venison",
+      "chorizo",
+      "hot pockets",
+      "high-protein",
+      "spanish",
+      "shishito"
+    ],
+    "notes": "Yield: 6 large pockets (~105g dough each). Bake at 400F for 16 to 18 minutes, or air fry at 375F for 10 to 12 minutes.",
+    "ingredients": [
+      {
+        "name": "Self-rising flour",
+        "amount": "2 1/4",
+        "unit": "cups (270g)",
+        "notes": "high-protein dough"
+      },
+      {
+        "name": "Plain non-fat Greek yogurt",
+        "amount": "2 1/4",
+        "unit": "cups",
+        "notes": "1 1/2 cups (365g) for dough + 3/4 cup for Garlic Alioli Dip"
+      },
+      {
+        "name": "Egg",
+        "amount": "1",
+        "unit": "large",
+        "notes": "beaten, for brushing"
+      },
+      {
+        "name": "Ground venison or lean beef",
+        "amount": "1",
+        "unit": "lb",
+        "notes": "Bomba filling"
+      },
+      {
+        "name": "Cured Spanish chorizo",
+        "amount": "4-6",
+        "unit": "oz",
+        "notes": "finely diced; Bomba filling"
+      },
+      {
+        "name": "Yukon Gold potatoes",
+        "amount": "10-12",
+        "unit": "oz",
+        "notes": "diced, boiled, and mashed dry"
+      },
+      {
+        "name": "Yellow onion",
+        "amount": "1",
+        "unit": "small",
+        "notes": "diced"
+      },
+      {
+        "name": "Garlic",
+        "amount": "4-5",
+        "unit": "cloves",
+        "notes": "3 minced for filling + 1 to 2 grated for Alioli"
+      },
+      {
+        "name": "Smoked paprika",
+        "amount": "2 3/4",
+        "unit": "tsp",
+        "notes": "2 tsp for filling + 3/4 tsp for Salsa Brava"
+      },
+      {
+        "name": "Salt",
+        "amount": "3/4",
+        "unit": "tsp",
+        "notes": "plus pinches for Salsa Brava and Alioli"
+      },
+      {
+        "name": "Black pepper",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Shredded Manchego or sharp white cheddar",
+        "amount": "3/4",
+        "unit": "cup (~85g)",
+        "notes": null
+      },
+      {
+        "name": "Tomato sauce",
+        "amount": "3/4",
+        "unit": "cup",
+        "notes": "Salsa Brava core"
+      },
+      {
+        "name": "Cayenne pepper",
+        "amount": "3/8",
+        "unit": "tsp",
+        "notes": "Salsa Brava core"
+      },
+      {
+        "name": "Sherry or apple cider vinegar",
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "notes": "Salsa Brava core"
+      },
+      {
+        "name": "Mayonnaise",
+        "amount": "1 1/2",
+        "unit": "tbsp",
+        "notes": "Garlic Alioli Dip"
+      },
+      {
+        "name": "Lemon",
+        "amount": "1/2",
+        "unit": "whole",
+        "notes": "juiced for Alioli, plus wedges for shishitos"
+      },
+      {
+        "name": "Whole shishito peppers",
+        "amount": "6-8",
+        "unit": "oz",
+        "notes": "for blistering"
+      },
+      {
+        "name": "Olive oil",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": "for shishitos"
+      },
+      {
+        "name": "Flaky sea salt",
+        "amount": "to taste",
+        "unit": null,
+        "notes": "for shishitos"
+      }
+    ],
+    "steps": [
+      "Boil diced potatoes 8 to 10 minutes, drain, and mash dry. Simmer Salsa Brava ingredients (tomato sauce, 3/4 tsp smoked paprika, cayenne, vinegar, pinch of salt) for 3 to 4 minutes. Whisk Garlic Alioli Dip (3/4 cup Greek yogurt, mayo, 1 to 2 cloves grated garlic, juice of 1/2 lemon, pinch of salt) and chill.",
+      "Render diced chorizo 2 to 3 minutes, sauté onion 3 minutes, then brown venison with 3 cloves minced garlic, 2 tsp smoked paprika, 3/4 tsp salt, and black pepper for 5 to 6 minutes. Fold in mashed potato and cheese off heat; cool 5 minutes.",
+      "Knead self-rising flour and 1 1/2 cups (365g) Greek yogurt for 1 to 2 minutes, divide into 6 balls (~105g each), and roll into 6x8-inch rectangles. Fill with meat-potato mix, tuck 1 to 1 1/2 tbsp Salsa Brava in the center, brush edges with water, fold, crimp, cut 2 steam vents, and brush with beaten egg.",
+      "Bake at 400F for 16 to 18 minutes (or air fry at 375F for 10 to 12 minutes). During the last 5 minutes, blister dry shishitos in smoking-hot olive oil for 3 to 4 minutes and finish with flaky sea salt and lemon wedges."
+    ]
+  },
+  {
+    "title": "Kickin' Kay Lynne Chicken Salad Copycat (Double Batch)",
+    "description": "Creamy, spicy buffalo-ranch chicken salad loaded with sharp cheddar, bacon bits, and minced pickled jalapeños, ready in 15 minutes.",
+    "servings": 8,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 0,
+    "category": "Lunch",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "lunch",
+      "chicken salad",
+      "copycat",
+      "buffalo",
+      "spicy",
+      "no-cook"
+    ],
+    "notes": "Yield: 8 servings (Double Batch).\n\nSingle-Batch Classic Variant: 1 lb finely shredded chicken, 1/2 to 3/4 cup mayo, 1/4 cup minced celery, 1 to 2 tbsp buffalo sauce, 1 tbsp pickled jalapeños + splash of juice, 1 tsp Sriracha, 1/2 cup shredded Pepper Jack, 1/2 tsp garlic powder, 1/4 tsp onion powder, salt and pepper.",
+    "ingredients": [
+      {
+        "name": "Pre-shredded or pulled chicken",
+        "amount": "2",
+        "unit": "lbs",
+        "notes": "or finely shredded poached chicken breast"
+      },
+      {
+        "name": "Duke's mayonnaise",
+        "amount": "1 1/2",
+        "unit": "cups",
+        "notes": null
+      },
+      {
+        "name": "Ken's Buttermilk Ranch",
+        "amount": "2",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Frank's Buffalo Wing Sauce",
+        "amount": "6",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Sriracha",
+        "amount": "2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Shredded sharp cheddar",
+        "amount": "1",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Bacon bits",
+        "amount": "1",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Pickled jalapeños",
+        "amount": "1/4",
+        "unit": "cup",
+        "notes": "minced"
+      },
+      {
+        "name": "Onion powder",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Garlic powder",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Celery salt",
+        "amount": "2",
+        "unit": "pinches",
+        "notes": null
+      },
+      {
+        "name": "Black pepper",
+        "amount": "to taste",
+        "unit": null,
+        "notes": null
+      }
+    ],
+    "steps": [
+      "In a large bowl, whisk together Duke's mayonnaise, Ken's Buttermilk Ranch, Frank's Buffalo Wing Sauce, Sriracha, onion powder, garlic powder, celery salt, and black pepper.",
+      "Fold in the shredded chicken, sharp cheddar, bacon bits, and minced pickled jalapeños until evenly coated.",
+      "Taste and adjust seasoning or heat as desired. Chill until ready to serve."
+    ]
+  },
+  {
+    "title": "Cast Iron Publix Pan Pizza (Full & Half-Dough)",
+    "description": "Crispy-bottomed cast iron pan pizza made with Publix pizza dough using a quick stovetop head start before baking at high heat.",
+    "servings": 4,
+    "prepTimeMinutes": 60,
+    "cookTimeMinutes": 18,
+    "category": "Main Course",
+    "cuisine": "Italian-American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dinner",
+      "pizza",
+      "cast iron",
+      "pan pizza",
+      "publix dough"
+    ],
+    "notes": "Oven: 475F to 500F (12-inch skillet for full 16 oz dough ball).\n\nHalf Dough (8 oz) Adjustment: Use 1.5 to 2 tbsp olive oil in skillet, leave a 1/2-inch border, give a 2 to 2.5 minute stovetop head start, and bake 9 to 12 minutes.",
+    "ingredients": [
+      {
+        "name": "Publix pizza dough ball",
+        "amount": "16",
+        "unit": "oz",
+        "notes": "cold; or 8 oz for half dough"
+      },
+      {
+        "name": "Olive oil",
+        "amount": "2-3",
+        "unit": "tbsp",
+        "notes": "plus light coat for resting bowl"
+      },
+      {
+        "name": "Pizza sauce",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": "to taste"
+      },
+      {
+        "name": "Shredded mozzarella cheese",
+        "amount": "1 1/2",
+        "unit": "cups",
+        "notes": "placed first as a moisture barrier"
+      },
+      {
+        "name": "Cooked chorizo and sautéed veggies",
+        "amount": "to taste",
+        "unit": null,
+        "notes": "or preferred pizza toppings"
+      }
+    ],
+    "steps": [
+      "Let the 16 oz cold Publix dough rest in a lightly oiled, covered bowl at room temperature for 45 to 60 minutes.",
+      "Coat a cold 12-inch cast iron skillet with 2 to 3 tbsp olive oil and press the dough out to the edges, leaving a thick outer rim.",
+      "Top with sauce (leaving a 3/4 to 1-inch bare border), cheese first as a moisture barrier, then cooked chorizo and sautéed veggies.",
+      "Cook the skillet on the stovetop over medium heat for 3 to 4 minutes until sizzling underneath, then bake at 475F to 500F for 12 to 15 minutes. Rest 3 to 5 minutes before slicing."
+    ]
+  },
+  {
+    "title": "Soft Homemade Burger Buns",
+    "description": "Pillowy, golden homemade hamburger buns enriched with warm milk, egg, and softened butter, brushed with egg wash and sesame seeds.",
+    "servings": 8,
+    "prepTimeMinutes": 150,
+    "cookTimeMinutes": 18,
+    "category": "Bread & Baking",
+    "cuisine": "American",
+    "difficulty": "medium",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "bread",
+      "baking",
+      "burger buns",
+      "yeast",
+      "homemade"
+    ],
+    "notes": "Yield: approximately 8 buns. Total time: 2.5 to 3 hours including rises.",
+    "ingredients": [
+      {
+        "name": "Warm water (100F-110F)",
+        "amount": "3/4",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Warm milk",
+        "amount": "2",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Active dry yeast",
+        "amount": "2",
+        "unit": "tsp (1 packet)",
+        "notes": null
+      },
+      {
+        "name": "Sugar",
+        "amount": "2 1/2",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Egg",
+        "amount": "1",
+        "unit": "large",
+        "notes": "for dough"
+      },
+      {
+        "name": "Bread flour or all-purpose flour",
+        "amount": "3",
+        "unit": "cups",
+        "notes": null
+      },
+      {
+        "name": "Salt",
+        "amount": "1 1/4",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Softened unsalted butter",
+        "amount": "2 1/2",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Egg + 1 tbsp water",
+        "amount": "1",
+        "unit": "large",
+        "notes": "optional egg wash"
+      },
+      {
+        "name": "Sesame seeds",
+        "amount": "to taste",
+        "unit": null,
+        "notes": "optional topping"
+      }
+    ],
+    "steps": [
+      "Bloom Yeast (5 to 10 mins): Combine warm water, warm milk, yeast, and sugar until foamy.",
+      "Mix and Knead (10 mins): Add egg, flour, salt, and butter; knead 8 to 10 minutes until smooth and elastic.",
+      "First Rise (60 to 90 mins): Cover in a warm spot until doubled.",
+      "Shape and Second Rise (45 to 60 mins): Divide into 8 tight balls on parchment, flatten slightly, cover loosely, and rise until puffy.",
+      "Bake (15 to 18 mins): Brush with egg wash, top with sesame seeds, and bake at 375F (190C) until deep golden brown. Cool on a wire rack."
+    ]
+  },
+  {
+    "title": "4-Hour Quick Garlic Parmesan Artisanal Bread",
+    "description": "Crusty, no-knead style Dutch oven artisanal boule infused with garlic, Italian herbs, and shredded Parmesan inside and on top.",
+    "servings": 8,
+    "prepTimeMinutes": 165,
+    "cookTimeMinutes": 35,
+    "category": "Bread & Baking",
+    "cuisine": "Italian",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "bread",
+      "baking",
+      "artisanal",
+      "dutch oven",
+      "garlic parmesan"
+    ],
+    "notes": "Total time: approximately 4 hours. Bake at 425F (20 minutes covered + 10 to 15 minutes uncovered).",
+    "ingredients": [
+      {
+        "name": "All-purpose or bread flour",
+        "amount": "3",
+        "unit": "cups (360g)",
+        "notes": null
+      },
+      {
+        "name": "Instant yeast",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Salt",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Garlic powder or grated garlic",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "or 2 grated garlic cloves"
+      },
+      {
+        "name": "Warm water (105F-110F)",
+        "amount": "1 1/4",
+        "unit": "cups (300g)",
+        "notes": null
+      },
+      {
+        "name": "Shredded Parmesan",
+        "amount": "4",
+        "unit": "oz",
+        "notes": "divided: 2 oz in dough, 2 oz on top"
+      },
+      {
+        "name": "Olive oil or melted butter",
+        "amount": "1",
+        "unit": "tbsp",
+        "notes": null
+      },
+      {
+        "name": "Italian herbs (oregano, basil, or parsley)",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": null
+      }
+    ],
+    "steps": [
+      "Whisk flour, yeast, salt, garlic powder, and 2 oz Parmesan. Stir in warm water until a sticky, shaggy dough forms.",
+      "Cover and rise in a warm spot for 1.5 to 2 hours until doubled and bubbly.",
+      "Fold onto a floured surface into a round loaf, place on parchment, cover loosely, and rest 45 minutes.",
+      "Preheat oven to 425F (220C) with a Dutch oven inside if using. Brush loaf with oil or butter, top with herbs and remaining 2 oz Parmesan, and bake 20 minutes covered plus 10 to 15 minutes uncovered until deep golden."
+    ]
+  },
+  {
+    "title": "Freshly Milled Hard White Wheat Pizza Dough (\"Master Build\")",
+    "description": "High-hydration 70% grams-formula pizza dough made from freshly milled Hard White Wheat with an autolyse rest for tender, chewy crust.",
+    "servings": 8,
+    "prepTimeMinutes": 160,
+    "cookTimeMinutes": 10,
+    "category": "Bread & Baking",
+    "cuisine": "Italian",
+    "difficulty": "medium",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "bread",
+      "baking",
+      "pizza dough",
+      "home-milled",
+      "hard white wheat"
+    ],
+    "notes": "Yield: Two 440g dough balls (two 12-inch pizzas). 70% hydration for fresh bran. Bake at 500F to 525F.",
+    "ingredients": [
+      {
+        "name": "Freshly milled Hard White Wheat",
+        "amount": "500",
+        "unit": "g",
+        "notes": "~500g kernels; double-pass on Fine setting"
+      },
+      {
+        "name": "Warm water (105F-110F)",
+        "amount": "350",
+        "unit": "g (~1 1/2 cups)",
+        "notes": "70% hydration for fresh bran"
+      },
+      {
+        "name": "Sea salt",
+        "amount": "12",
+        "unit": "g (2 tsp)",
+        "notes": null
+      },
+      {
+        "name": "Active dry yeast",
+        "amount": "5",
+        "unit": "g (1 1/2 tsp)",
+        "notes": null
+      },
+      {
+        "name": "Extra virgin olive oil",
+        "amount": "25",
+        "unit": "g (2 tbsp)",
+        "notes": null
+      },
+      {
+        "name": "Honey",
+        "amount": "15",
+        "unit": "g (1 tbsp)",
+        "notes": "helps whole wheat brown"
+      }
+    ],
+    "steps": [
+      "Autolyse (25 to 30 mins): Mix only the 500g flour and 350g warm water into a shaggy mass. Cover and rest so the bran hydrates.",
+      "Mix and Knead (10 mins): Add salt, yeast, olive oil, and honey. Knead 8 to 10 minutes until tacky but cohesive.",
+      "Bulk Rise (approx. 1 hr 45 mins): Place in an oiled bowl, cover, and rise until doubled.",
+      "Divide and Bake: Punch down, divide into two 440g balls, and rest 15 minutes. Stretch, top lightly, and bake at 500F to 525F for 8 to 10 minutes."
+    ]
+  },
+  {
+    "title": "Chocolate Chip Quick Bread",
+    "description": "Moist, tender vanilla quick bread enriched with sour cream or Greek yogurt and melted butter, studded evenly with semi-sweet chocolate chips.",
+    "servings": 10,
+    "prepTimeMinutes": 15,
+    "cookTimeMinutes": 55,
+    "category": "Bread & Baking",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "bread",
+      "baking",
+      "quick bread",
+      "chocolate chip",
+      "breakfast",
+      "snack"
+    ],
+    "notes": "Yield: 1 loaf (8.5x4.5 or 9x5-inch pan). Tossing the chips in 1 tbsp reserved flour prevents them from sinking.",
+    "ingredients": [
+      {
+        "name": "All-purpose flour",
+        "amount": "2",
+        "unit": "cups (240g)",
+        "notes": "reserve 1 tbsp to coat chips"
+      },
+      {
+        "name": "Granulated sugar",
+        "amount": "3/4",
+        "unit": "cup (150g)",
+        "notes": null
+      },
+      {
+        "name": "Baking powder",
+        "amount": "2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Salt",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Room-temperature eggs",
+        "amount": "2",
+        "unit": "large",
+        "notes": null
+      },
+      {
+        "name": "Milk or buttermilk",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Sour cream or plain Greek yogurt",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": null
+      },
+      {
+        "name": "Unsalted butter",
+        "amount": "1/2",
+        "unit": "cup (1 stick)",
+        "notes": "melted and cooled"
+      },
+      {
+        "name": "Vanilla extract",
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "notes": null
+      },
+      {
+        "name": "Semi-sweet chocolate chips",
+        "amount": "1 to 1 1/4",
+        "unit": "cups",
+        "notes": "divided (1 cup in batter, 1/4 cup on top)"
+      }
+    ],
+    "steps": [
+      "Preheat oven to 350F (175C). Grease loaf pan and line bottom with parchment.",
+      "Toss 1 cup chocolate chips with reserved 1 tbsp flour to prevent sinking. Whisk remaining dry ingredients in a large bowl.",
+      "Whisk eggs, milk, sour cream or yogurt, melted butter, and vanilla. Fold wet into dry just until moistened, then fold in flour-coated chips without overmixing.",
+      "Spread into pan, scatter remaining 1/4 cup chips on top, and bake 50 to 55 minutes (tent with foil at 40 minutes if browning fast). Cool 10 to 15 minutes in pan."
+    ]
+  },
+  {
+    "title": "Homemade Neutral Cake Donut Holes & Trio of Dips",
+    "description": "Classic nutmeg-scented cake donut holes paired with three no-bake dips (vanilla glaze, chocolate ganache, and freeze-dried strawberry dip), plus baked and Greek yogurt variations.",
+    "servings": 12,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 15,
+    "category": "Bread & Baking",
+    "cuisine": "American",
+    "difficulty": "medium",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "baking",
+      "donuts",
+      "donut holes",
+      "breakfast",
+      "dessert",
+      "dips"
+    ],
+    "notes": "Yield: 60 to 72 Donut Holes (Fried Classic or No-Fry Baked) or 24 to 28 Rollable Yogurt Holes.\n\nAlternative Donut Hole Methods:\n- No-Fry Baked (60 to 72 holes): Whisk 3 1/2 cups AP flour, 1 cup sugar, 1 tbsp baking powder, 1 tsp salt, 1/2 tsp nutmeg; fold in 2 eggs, 1 1/4 cups buttermilk, 6 tbsp melted butter, 2 tsp vanilla. (Half-batch for 24 mini-muffin holes uses 5/8 cup buttermilk).\n- Rollable Yogurt Ball (24 to 28 holes): Mix 1 1/2 cups self-rising flour, 1 cup plain or vanilla Greek yogurt, 2 tbsp sugar, 1 tsp vanilla, 1/2 tsp nutmeg. Bake on a sheet and brush with 3 tbsp melted butter.",
+    "ingredients": [
+      {
+        "name": "All-purpose flour",
+        "amount": "3",
+        "unit": "cups",
+        "notes": "Fried Classic donut holes"
+      },
+      {
+        "name": "Granulated sugar",
+        "amount": "3/4",
+        "unit": "cup",
+        "notes": "donut holes"
+      },
+      {
+        "name": "Baking powder",
+        "amount": "2 1/2",
+        "unit": "tsp",
+        "notes": "donut holes"
+      },
+      {
+        "name": "Salt",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "plus pinches for vanilla and strawberry dips"
+      },
+      {
+        "name": "Ground nutmeg",
+        "amount": "1/2",
+        "unit": "tsp",
+        "notes": "donut holes"
+      },
+      {
+        "name": "Eggs",
+        "amount": "2",
+        "unit": "large",
+        "notes": "donut holes"
+      },
+      {
+        "name": "Milk or buttermilk",
+        "amount": "1",
+        "unit": "cup",
+        "notes": "donut holes"
+      },
+      {
+        "name": "Melted butter",
+        "amount": "4",
+        "unit": "tbsp",
+        "notes": "donut holes"
+      },
+      {
+        "name": "Vanilla extract",
+        "amount": "3 1/4",
+        "unit": "tsp",
+        "notes": "2 tsp donut holes + 1 tsp vanilla glaze + 1/4 tsp strawberry dip"
+      },
+      {
+        "name": "Frying oil",
+        "amount": "as needed",
+        "unit": null,
+        "notes": "heated to 350F for Fried Classic method"
+      },
+      {
+        "name": "Powdered sugar",
+        "amount": "2 to 2 1/4",
+        "unit": "cups",
+        "notes": "1 1/2 cups for Classic Vanilla Glaze + 1/2 to 3/4 cup for Strawberry Dip"
+      },
+      {
+        "name": "Milk or cream",
+        "amount": "4-6",
+        "unit": "tbsp",
+        "notes": "2 to 3 tbsp for Vanilla Glaze + 2 to 3 tbsp for Strawberry Dip"
+      },
+      {
+        "name": "Heavy cream",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": "Chocolate Ganache Dip"
+      },
+      {
+        "name": "Semi-sweet chocolate chips",
+        "amount": "3/4",
+        "unit": "cup",
+        "notes": "Chocolate Ganache Dip (optional 1 tsp butter or corn syrup)"
+      },
+      {
+        "name": "Freeze-dried strawberries",
+        "amount": "1",
+        "unit": "cup",
+        "notes": "crushed into powder for Strawberry Dip"
+      }
+    ],
+    "steps": [
+      "For Fried Classic Donut Holes, whisk 3 cups flour, sugar, baking powder, salt, and nutmeg. Fold in eggs, milk or buttermilk, melted butter, and 2 tsp vanilla.",
+      "Scoop batter into 350F oil and fry 1 to 1 1/2 minutes per side until light golden. Drain on paper towels. (See notes for No-Fry Baked and Rollable Yogurt Ball alternatives.)",
+      "Classic Vanilla Glaze: Whisk 1 1/2 cups powdered sugar, 2 to 3 tbsp milk or cream, 1 tsp vanilla, and a pinch of salt.",
+      "Chocolate Ganache Dip: Heat 1/2 cup heavy cream (do not boil), pour over 3/4 cup semi-sweet chocolate chips, let sit 1 minute, and whisk smooth (with optional 1 tsp butter or corn syrup).",
+      "Strawberry Dip: Crush 1 cup freeze-dried strawberries into powder and whisk with 1/2 to 3/4 cup powdered sugar, 2 to 3 tbsp milk or cream, 1/4 tsp vanilla, and a pinch of salt."
+    ]
+  },
+  {
+    "title": "Home-Milled Soft White Wheat Chocolate Chip Cookies",
+    "description": "Soft, golden-edged chocolate chip cookies made with sifted freshly milled Soft White Wheat flour and rested 30 minutes for bran hydration.",
+    "servings": 24,
+    "prepTimeMinutes": 45,
+    "cookTimeMinutes": 10,
+    "category": "Dessert",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dessert",
+      "cookies",
+      "chocolate chip",
+      "home-milled",
+      "soft white wheat",
+      "baking"
+    ],
+    "notes": "Yield: approximately 24 to 30 cookies. Prep includes 15 minutes active prep plus a 30-minute hydration rest so fresh bran absorbs moisture.",
+    "ingredients": [
+      {
+        "name": "Freshly milled Soft White Wheat flour",
+        "amount": "360",
+        "unit": "g",
+        "notes": "sifted with fine-mesh sieve, cooled to room temp"
+      },
+      {
+        "name": "Salted butter",
+        "amount": "1",
+        "unit": "cup (226g)",
+        "notes": "softened"
+      },
+      {
+        "name": "Granulated sugar",
+        "amount": "1",
+        "unit": "cup (200g)",
+        "notes": null
+      },
+      {
+        "name": "Packed light brown sugar",
+        "amount": "1",
+        "unit": "cup (220g)",
+        "notes": null
+      },
+      {
+        "name": "Room-temperature eggs",
+        "amount": "2",
+        "unit": "large",
+        "notes": null
+      },
+      {
+        "name": "Pure vanilla extract",
+        "amount": "1",
+        "unit": "tsp (5ml)",
+        "notes": null
+      },
+      {
+        "name": "Baking soda",
+        "amount": "1",
+        "unit": "tsp (5g)",
+        "notes": null
+      },
+      {
+        "name": "Baking powder",
+        "amount": "1",
+        "unit": "tsp (4g)",
+        "notes": null
+      },
+      {
+        "name": "Fine sea salt",
+        "amount": "1",
+        "unit": "tsp (5g)",
+        "notes": null
+      },
+      {
+        "name": "Semi-sweet chocolate chips",
+        "amount": "1",
+        "unit": "cup (170g)",
+        "notes": null
+      }
+    ],
+    "steps": [
+      "Preheat oven to 375F (190C) and line baking sheets with parchment. Whisk sifted flour, baking soda, baking powder, and sea salt.",
+      "Cream softened butter and both sugars 2 to 3 minutes until light and fluffy. Beat in eggs one at a time, then vanilla for 1 minute.",
+      "Mix in dry ingredients on low speed until just combined; fold in chocolate chips by hand.",
+      "Hydration Rest: Cover dough and rest 30 minutes so fresh bran hydrates. Scoop 2 to 3 tbsp balls 2 inches apart and bake 8 to 10 minutes until edges are golden. Cool 5 minutes on the pan."
+    ]
+  },
+  {
+    "title": "Chocolate Guinness Mini Bundt Cakes (Grams Formula)",
+    "description": "Deep, moist Dutch-process cocoa and Guinness stout mini bundt cakes measured in grams, with three frosting and glaze options.",
+    "servings": 6,
+    "prepTimeMinutes": 20,
+    "cookTimeMinutes": 24,
+    "category": "Dessert",
+    "cuisine": "Irish",
+    "difficulty": "medium",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dessert",
+      "cake",
+      "bundt cake",
+      "chocolate",
+      "guinness",
+      "baking"
+    ],
+    "notes": "Yield: 6 mini bundts (~190 to 200g batter per cavity, 2/3 to 3/4 full).\n\nTopping Options:\n- Cream Cheese Drizzle: Whisk 150g softened cream cheese, 100g sifted powdered sugar, 45 to 60g heavy cream, 4g vanilla (optional 15g Baileys/whiskey).\n- Whipped Cream \"Pint Head\": Whip 120g ice-cold heavy cream, 20g powdered sugar, 3g vanilla to medium-stiff peaks.\n- Rich Cream Glaze: Whisk 120g sifted powdered sugar, 30 to 45g heavy cream, 3g vanilla, pinch of salt.\n\nPregnancy-Safe Note: The baked cake retains negligible trace alcohol (~0.1 to 0.2% ABV per mini bundt). Simply omit any raw liqueur or spirits from the frosting or glaze.",
+    "ingredients": [
+      {
+        "name": "Melted butter",
+        "amount": "15",
+        "unit": "g",
+        "notes": "pan paste"
+      },
+      {
+        "name": "Cocoa powder",
+        "amount": "8",
+        "unit": "g",
+        "notes": "pan paste"
+      },
+      {
+        "name": "Guinness Stout",
+        "amount": "240",
+        "unit": "g",
+        "notes": "cake wet"
+      },
+      {
+        "name": "Unsalted butter",
+        "amount": "225",
+        "unit": "g",
+        "notes": "cake wet"
+      },
+      {
+        "name": "Dutch-process cocoa",
+        "amount": "75",
+        "unit": "g",
+        "notes": "sifted; cake sugar/cocoa"
+      },
+      {
+        "name": "Granulated sugar",
+        "amount": "350",
+        "unit": "g",
+        "notes": "cake sugar/cocoa"
+      },
+      {
+        "name": "Sour cream or Greek yogurt",
+        "amount": "160",
+        "unit": "g",
+        "notes": "cake base"
+      },
+      {
+        "name": "Eggs",
+        "amount": "100",
+        "unit": "g (~2 large)",
+        "notes": "cake base"
+      },
+      {
+        "name": "Vanilla extract",
+        "amount": "13",
+        "unit": "g",
+        "notes": "cake base"
+      },
+      {
+        "name": "All-purpose flour",
+        "amount": "250",
+        "unit": "g",
+        "notes": "cake dry"
+      },
+      {
+        "name": "Baking soda",
+        "amount": "10",
+        "unit": "g",
+        "notes": "cake dry"
+      },
+      {
+        "name": "Fine salt",
+        "amount": "3",
+        "unit": "g",
+        "notes": "cake dry"
+      }
+    ],
+    "steps": [
+      "Preheat oven to 350F (175C). Brush a 6-cavity mini bundt pan with melted butter-cocoa paste (15g butter + 8g cocoa).",
+      "Melt 225g butter in Guinness over medium-low heat; remove from heat and whisk in 75g sifted cocoa and 350g sugar until smooth. Cool 5 minutes.",
+      "Whisk sour cream, eggs, and vanilla; slowly whisk in the warm stout mixture. Whisk dry ingredients separately, then whisk wet into dry until smooth.",
+      "Portion approximately 190 to 200g batter per cavity (2/3 to 3/4 full) and bake 20 to 24 minutes. Cool in pan exactly 10 minutes before inverting. Glaze or top when completely cool using one of the topping options in the notes."
+    ]
+  },
+  {
+    "title": "Captivating Coconut Cream Pie (With Home-Milled Crust)",
+    "description": "Rich coconut custard pie poured into a flaky 60/40 home-milled wheat pastry shell and crowned with coconut whipped cream and toasted coconut.",
+    "servings": 8,
+    "prepTimeMinutes": 40,
+    "cookTimeMinutes": 30,
+    "category": "Dessert",
+    "cuisine": "American",
+    "difficulty": "medium",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "dessert",
+      "pie",
+      "coconut",
+      "custard",
+      "home-milled",
+      "baking"
+    ],
+    "notes": "Yield: One 9-inch pie. Chill pastry dough 1 hour before blind-baking, and chill finished pie several hours (overnight is best).",
+    "ingredients": [
+      {
+        "name": "Milled 60% Hard White / 40% Soft White wheat blend",
+        "amount": "1 1/2",
+        "unit": "cups (approx. 190g)",
+        "notes": "pastry shell"
+      },
+      {
+        "name": "Salt",
+        "amount": "1 1/2",
+        "unit": "tsp",
+        "notes": "1 tsp for crust + 1/2 tsp for filling"
+      },
+      {
+        "name": "Cold unsalted butter",
+        "amount": "1/2",
+        "unit": "cup (1 stick)",
+        "notes": "pastry shell"
+      },
+      {
+        "name": "Ice water",
+        "amount": "3-4",
+        "unit": "tbsp",
+        "notes": "pastry shell"
+      },
+      {
+        "name": "Granulated sugar",
+        "amount": "1/2",
+        "unit": "cup",
+        "notes": "custard filling"
+      },
+      {
+        "name": "Cornstarch",
+        "amount": "1/4 cup + 2 tbsp",
+        "unit": null,
+        "notes": "custard filling"
+      },
+      {
+        "name": "Cream of coconut (e.g., Coco Lopez)",
+        "amount": "1",
+        "unit": "cup",
+        "notes": "custard filling"
+      },
+      {
+        "name": "Half-and-half",
+        "amount": "1 1/2",
+        "unit": "cups",
+        "notes": "custard filling"
+      },
+      {
+        "name": "Egg yolks",
+        "amount": "4",
+        "unit": "large",
+        "notes": "custard filling"
+      },
+      {
+        "name": "Butter",
+        "amount": "1/4 cup + 2 tbsp",
+        "unit": null,
+        "notes": "custard filling"
+      },
+      {
+        "name": "Vanilla extract",
+        "amount": "2",
+        "unit": "tsp",
+        "notes": "custard filling"
+      },
+      {
+        "name": "Coconut extract",
+        "amount": "1",
+        "unit": "tsp",
+        "notes": "1/2 tsp for filling + 1/2 tsp for whipped cream"
+      },
+      {
+        "name": "Flaked coconut",
+        "amount": "1 1/2",
+        "unit": "cups",
+        "notes": "custard filling"
+      },
+      {
+        "name": "Ice-cold heavy whipping cream",
+        "amount": "1 1/4",
+        "unit": "cups",
+        "notes": "whipped cream"
+      },
+      {
+        "name": "Sifted powdered sugar",
+        "amount": "1/4",
+        "unit": "cup",
+        "notes": "whipped cream"
+      },
+      {
+        "name": "Toasted flaked coconut",
+        "amount": "2",
+        "unit": "tbsp",
+        "notes": "garnish (plus optional fresh coconut strips)"
+      }
+    ],
+    "steps": [
+      "For the Home-Milled Pastry Shell, cut 1/2 cup cold butter into flour and 1 tsp salt, add ice water, chill 1 hour, roll into a 9-inch pie dish, and blind-bake at 400F for 12 to 15 minutes. Cool completely.",
+      "In a heavy saucepan, combine sugar, cornstarch, and 1/2 tsp salt; gradually stir in cream of coconut and half-and-half. Cook over medium heat, stirring constantly, until thickened and bubbly.",
+      "Beat egg yolks until thick and lemon-colored. Slowly stir in 1/4 of the hot mixture to temper, then return yolk mixture to saucepan and cook 1 minute while constantly stirring.",
+      "Remove from heat; stir in 1/4 cup + 2 tbsp butter, vanilla, 1/2 tsp coconut extract, and flaked coconut. Pour into cooled crust, cool completely, and chill several hours (overnight best).",
+      "In a chilled KitchenAid bowl with whisk, beat heavy cream on Speed 4 until foamy, add powdered sugar and 1/2 tsp coconut extract on Speed 2, then whip on Speed 8 for 60 to 90 seconds to stiff peaks. Top chilled pie and garnish with toasted coconut."
+    ]
+  },
+  {
+    "title": "Homemade Blackberry Lemonade (Standard & 50.7 oz Carafe)",
+    "description": "Refreshing metric-weight blackberry lemonade built from a quick simmered blackberry syrup, fresh strained lemon juice, and a tiny pinch of salt to brighten the berry flavor.",
+    "servings": 7,
+    "prepTimeMinutes": 10,
+    "cookTimeMinutes": 8,
+    "category": "Drinks & Cocktails",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "drink",
+      "lemonade",
+      "blackberry",
+      "non-alcoholic",
+      "summer"
+    ],
+    "notes": "Yield: 6 to 8 servings (1.5L / 50.7 oz carafe). For a standard pitcher instead of the 50.7 oz carafe, use 1 cup water for the syrup instead of 1/2 cup (120g). For a sweeter carafe, increase sugar to 225g. The tiny pinch of salt (< 1g) suppresses pith bitterness and boosts berry flavor.",
+    "ingredients": [
+      {
+        "name": "Frozen blackberries",
+        "amount": "150",
+        "unit": "g (1 cup)",
+        "notes": "for syrup, plus 50g (1/2 cup) frozen for carafe garnish"
+      },
+      {
+        "name": "Granulated sugar",
+        "amount": "200",
+        "unit": "g (1 cup)",
+        "notes": "225g for sweeter"
+      },
+      {
+        "name": "Water",
+        "amount": "120",
+        "unit": "g (1/2 cup)",
+        "notes": "for syrup (use 1 cup for standard pitcher)"
+      },
+      {
+        "name": "Fresh lemon juice",
+        "amount": "300",
+        "unit": "g (1 to 1 1/4 cups)",
+        "notes": "~6 to 8 large lemons, strained"
+      },
+      {
+        "name": "Cold water",
+        "amount": "800",
+        "unit": "g (3 to 4 cups)",
+        "notes": "to finish; adjust to carafe neck"
+      },
+      {
+        "name": "Salt",
+        "amount": "1",
+        "unit": "tiny pinch (< 1g)",
+        "notes": "suppresses pith bitterness and boosts berry flavor"
+      }
+    ],
+    "steps": [
+      "Simmer 150g blackberries, sugar, and syrup water in a saucepan over medium heat for 5 to 8 minutes, mashing berries as they burst. Strain through a fine-mesh sieve, discarding seeds, and stir in the tiny pinch of salt.",
+      "Juice lemons and strain out pulp and seeds.",
+      "Combine cooled blackberry syrup, lemon juice, and cold water in the carafe. Chill and serve with extra frozen blackberries and lemon wheels."
+    ]
+  },
+  {
+    "title": "Salted Vanilla Foam Coffee",
+    "description": "Hot brewed coffee crowned with lightly sweetened, frothed vanilla milk foam finished with a tiny pinch of salt to cut bitterness.",
+    "servings": 1,
+    "prepTimeMinutes": 5,
+    "cookTimeMinutes": 0,
+    "category": "Drinks & Cocktails",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "drink",
+      "coffee",
+      "vanilla",
+      "cold foam",
+      "breakfast"
+    ],
+    "notes": "The tiny pinch of salt cuts bitterness and rounds out the vanilla.",
+    "ingredients": [
+      {
+        "name": "Hot brewed coffee",
+        "amount": "1",
+        "unit": "mug",
+        "notes": "e.g., French press roast"
+      },
+      {
+        "name": "Milk (whole, oat, or almond)",
+        "amount": "1/4",
+        "unit": "cup",
+        "notes": "for frothing"
+      },
+      {
+        "name": "Preferred sweetener",
+        "amount": "to taste",
+        "unit": null,
+        "notes": null
+      },
+      {
+        "name": "Vanilla extract",
+        "amount": "1/4",
+        "unit": "tsp",
+        "notes": "to taste"
+      },
+      {
+        "name": "Salt",
+        "amount": "1",
+        "unit": "tiny pinch",
+        "notes": null
+      }
+    ],
+    "steps": [
+      "Combine milk (whole, oat, or almond), your preferred sweetener, vanilla, and a tiny pinch of salt in a jar or cup.",
+      "Froth until light and foamy.",
+      "Pour hot coffee into a mug and gently pour the salted vanilla foam on top."
+    ]
+  },
+  {
+    "title": "The \"Blackberry Truffle\" Cocktail",
+    "description": "Fruity, decadent shaken dessert cocktail blending Crown Blackberry, Mozart Chocolate Crème, and a touch of vodka to balance the sweetness.",
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "cookTimeMinutes": 0,
+    "category": "Drinks & Cocktails",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "drink",
+      "cocktail",
+      "blackberry",
+      "chocolate",
+      "dessert cocktail"
+    ],
+    "notes": "Fruity and decadent; shaken and strained.",
+    "ingredients": [
+      {
+        "name": "Crown Blackberry or Blackberry Moonshine",
+        "amount": "1.5",
+        "unit": "oz",
+        "notes": null
+      },
+      {
+        "name": "Mozart Chocolate Crème or Baileys Chocolate",
+        "amount": "1",
+        "unit": "oz",
+        "notes": null
+      },
+      {
+        "name": "Vodka (e.g., Tito's)",
+        "amount": "0.5",
+        "unit": "oz",
+        "notes": "to balance sweetness"
+      }
+    ],
+    "steps": [
+      "Combine Crown Blackberry, Mozart Chocolate Crème, and vodka in a cocktail shaker with plenty of ice.",
+      "Shake vigorously until well chilled and frothy, then strain into a chilled glass."
+    ]
+  },
+  {
+    "title": "The \"Midnight Mousse\" Cocktail",
+    "description": "Dark, spiced, and rich two-ingredient shaken cocktail pairing Kraken Spiced Rum with Mozart Chocolate Crème.",
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "cookTimeMinutes": 0,
+    "category": "Drinks & Cocktails",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "drink",
+      "cocktail",
+      "spiced rum",
+      "chocolate",
+      "dessert cocktail"
+    ],
+    "notes": "Dark, spiced, and rich; shaken and strained.",
+    "ingredients": [
+      {
+        "name": "Kraken Spiced Rum",
+        "amount": "1.5",
+        "unit": "oz",
+        "notes": null
+      },
+      {
+        "name": "Mozart Chocolate Crème or Baileys Chocolate",
+        "amount": "1",
+        "unit": "oz",
+        "notes": null
+      }
+    ],
+    "steps": [
+      "Combine Kraken Spiced Rum and Mozart Chocolate Crème in a cocktail shaker with plenty of ice.",
+      "Shake hard until well chilled, then strain into a glass."
+    ]
+  },
+  {
+    "title": "Chocolate Bourbon Silk",
+    "description": "Warm, spirit-forward cocktail combining bourbon, chocolate liqueur, and a tiny pinch of sea salt served over a large ice cube.",
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "cookTimeMinutes": 0,
+    "category": "Drinks & Cocktails",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "drink",
+      "cocktail",
+      "bourbon",
+      "chocolate",
+      "sea salt"
+    ],
+    "notes": "Warm and spirit-forward; served over a large ice cube.",
+    "ingredients": [
+      {
+        "name": "Bourbon",
+        "amount": "1.5",
+        "unit": "oz",
+        "notes": null
+      },
+      {
+        "name": "Baileys Chocolate or Mozart Chocolate Crème",
+        "amount": "1",
+        "unit": "oz",
+        "notes": null
+      },
+      {
+        "name": "Sea salt",
+        "amount": "1",
+        "unit": "tiny pinch",
+        "notes": null
+      }
+    ],
+    "steps": [
+      "Combine bourbon, Baileys Chocolate, and a tiny pinch of sea salt with ice.",
+      "Stir or shake until chilled, then strain over a large ice cube."
+    ]
+  },
+  {
+    "title": "Spiced Blackberry Mocha",
+    "description": "Equal-parts bold and fruity shaken cocktail combining Kraken Spiced Rum, Crown Blackberry, and Mozart Chocolate Crème.",
+    "servings": 1,
+    "prepTimeMinutes": 3,
+    "cookTimeMinutes": 0,
+    "category": "Drinks & Cocktails",
+    "cuisine": "American",
+    "difficulty": "easy",
+    "source": "Personal Kitchen Vault Cookbook",
+    "tags": [
+      "drink",
+      "cocktail",
+      "spiced rum",
+      "blackberry",
+      "chocolate"
+    ],
+    "notes": "Bold with a fruity kick; shaken and strained.",
+    "ingredients": [
+      {
+        "name": "Kraken Spiced Rum",
+        "amount": "1",
+        "unit": "oz",
+        "notes": null
+      },
+      {
+        "name": "Crown Blackberry or Blackberry Moonshine",
+        "amount": "1",
+        "unit": "oz",
+        "notes": null
+      },
+      {
+        "name": "Mozart Chocolate Crème or Baileys Chocolate",
+        "amount": "1",
+        "unit": "oz",
+        "notes": null
+      }
+    ],
+    "steps": [
+      "Combine Kraken Spiced Rum, Crown Blackberry, and Mozart Chocolate Crème in a cocktail shaker with ice.",
+      "Shake well until chilled and strain into a glass."
     ]
   }
 ]
