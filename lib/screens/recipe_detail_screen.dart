@@ -1,12 +1,17 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:recipe_keeper/models/ingredient.dart';
 import 'package:recipe_keeper/models/recipe.dart';
 import 'package:recipe_keeper/providers/firebase_providers.dart';
+import 'package:recipe_keeper/providers/meal_plan_provider.dart';
 import 'package:recipe_keeper/theme/app_theme.dart';
+import 'package:recipe_keeper/utils/category_style.dart';
+import 'package:recipe_keeper/utils/grocery_action_helper.dart';
+import 'package:recipe_keeper/utils/recipe_scaling.dart';
 import 'package:recipe_keeper/utils/snackbar_helper.dart';
+import 'package:recipe_keeper/utils/web_helpers.dart';
 
 class RecipeDetailScreen extends ConsumerStatefulWidget {
   final String recipeId;
@@ -21,6 +26,8 @@ class RecipeDetailScreen extends ConsumerStatefulWidget {
 class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
   Recipe? _currentRecipe;
   bool _isLoading = false;
+  double _scaleFactor = 1.0;
+  final Set<int> _checkedIngredients = <int>{};
 
   @override
   void initState() {
@@ -33,33 +40,40 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     }
   }
 
-  /// Backfill for recipes written before images were re-hosted: opening your own recipe
-  /// copies its image, once per session, and the stream picks the copy up. Not awaited and
-  /// not reported — the page has a perfectly good image to show either way.
   void _cacheImage(Recipe recipe) {
     ref.read(imageCacheServiceProvider).cacheIfNeeded(recipe);
   }
 
-  /// Whether the signed-in user wrote this. Recipes predating `createdBy` have no author,
-  /// and are treated as the viewer's own so they remain editable rather than becoming
-  /// read-only for everybody.
   bool _isMine(Recipe recipe) {
     final uid = ref.read(currentUserProvider).valueOrNull?.uid;
+    if (uid == null) return false;
     return recipe.createdBy == null || recipe.createdBy == uid;
   }
 
-  /// Save is a bookmark: the author's later corrections are what you see. It becomes a
-  /// copy of your own the first time you edit it.
+  int _baseServings(Recipe recipe) => recipe.servings > 0 ? recipe.servings : 1;
+
+  String _formattedServingsCount(Recipe recipe) {
+    final value = _baseServings(recipe) * _scaleFactor;
+    return RecipeScaler.formatNumber(value);
+  }
+
+  int _roundedScaledServings(Recipe recipe) =>
+      (_baseServings(recipe) * _scaleFactor).round().clamp(1, 1000);
+
+  Recipe _scaledRecipe(Recipe recipe) =>
+      RecipeScaler.scaleRecipeByFactor(recipe, _scaleFactor);
+
   Widget _buildSaveButton(Recipe recipe) {
-    final saved = ref.watch(savedRecipeIdsProvider).valueOrNull ?? const <String>{};
-    final isSaved = recipe.firestoreId != null && saved.contains(recipe.firestoreId);
+    final saved =
+        ref.watch(savedRecipeIdsProvider).valueOrNull ?? const <String>{};
+    final isSaved =
+        recipe.firestoreId != null && saved.contains(recipe.firestoreId);
     return IconButton(
       icon: Icon(isSaved ? Icons.bookmark : Icons.bookmark_border),
       tooltip: isSaved ? 'Remove from my recipes' : 'Save to my recipes',
       onPressed: () async {
-        final ok = await ref
-            .read(firestoreServiceProvider)
-            .setSaved(recipe, !isSaved);
+        final ok =
+            await ref.read(firestoreServiceProvider).setSaved(recipe, !isSaved);
         if (!mounted) return;
         if (ok) {
           SnackBarHelper.showSuccess(
@@ -67,7 +81,8 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
             isSaved ? 'Removed from your recipes.' : 'Saved to your recipes.',
           );
         } else {
-          SnackBarHelper.showError(context, 'Could not change that. Try again.');
+          SnackBarHelper.showError(
+              context, 'Could not change that. Try again.');
         }
       },
     );
@@ -104,30 +119,6 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
     return id;
   }
 
-  Future<void> _addToGroceries(Recipe recipe) async {
-    final household = ref.read(myHouseholdProvider).valueOrNull;
-    if (household == null) {
-      // Says what to do rather than failing quietly: the list is a household thing.
-      SnackBarHelper.showInfo(
-        context,
-        'Set up a household first — the grocery list is shared with it.',
-      );
-      return;
-    }
-
-    final messenger = ScaffoldMessenger.of(context);
-    final added = await ref
-        .read(groceryServiceProvider)
-        .addRecipe(household.id, recipe);
-    messenger.showSnackBar(SnackBar(
-      // Says how many were NEW, because the rest were merged into lines already there
-      // and a flat "added 12 items" would be wrong.
-      content: Text(added == 0
-          ? 'Everything was already on the list — quantities updated.'
-          : 'Added $added item(s) to the groceries.'),
-    ));
-  }
-
   Future<void> _reportRecipe(Recipe recipe) async {
     final controller = TextEditingController();
     final reason = await showDialog<String>(
@@ -138,7 +129,8 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('An admin will take a look. The author is not told who reported it.'),
+            const Text(
+                'An admin will take a look. The author is not told who reported it.'),
             const SizedBox(height: 12),
             TextField(
               controller: controller,
@@ -162,6 +154,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
         ],
       ),
     );
+    controller.dispose();
     if (reason == null || reason.isEmpty || recipe.firestoreId == null) return;
 
     final ok = await ref
@@ -184,45 +177,63 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
         _currentRecipe = recipe;
         _isLoading = false;
       });
-      // Deep-linked in rather than tapped from the grid, so initState had nothing to act
-      // on and this is where the backfill belongs.
       if (recipe != null) _cacheImage(recipe);
     }
+  }
+
+  void _printRecipe(Recipe recipe) {
+    final scaled = _scaledRecipe(recipe);
+    final htmlDoc = RecipeScaler.buildPrintableHtml(scaled);
+    WebHelpers.openPrintDocument(htmlDoc);
   }
 
   @override
   Widget build(BuildContext context) {
     if (_isLoading) {
       return Scaffold(
-          appBar: AppBar(),
-          body: const Center(child: CircularProgressIndicator()));
+        appBar: AppBar(),
+        body: const Center(child: CircularProgressIndicator()),
+      );
     }
 
     if (_currentRecipe == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('Not Found')),
         body: Center(
-            child: ElevatedButton(
-                onPressed: () => context.go('/'), child: const Text('Back'))),
+          child: ElevatedButton(
+            onPressed: () => context.go('/'),
+            child: const Text('Back'),
+          ),
+        ),
       );
     }
 
     final recipe = _currentRecipe!;
+    final resolvedId = recipe.firestoreId ?? widget.recipeId;
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final isSignedIn = ref.watch(isSignedInProvider);
+    final isAdmin = ref.watch(isAdminProvider).valueOrNull ?? false;
+    final isMine = _isMine(recipe);
+    final favoriteIds =
+        ref.watch(favoriteIdsProvider).valueOrNull ?? const <String>{};
+    final isFavorite = favoriteIds.contains(resolvedId);
+    final queuedIds = ref.watch(queuedRecipeIdsProvider);
+    final isQueued = queuedIds.contains(resolvedId);
+
     final totalTime =
         (recipe.prepTimeMinutes ?? 0) + (recipe.cookTimeMinutes ?? 0);
     final displayImage = recipe.displayImageUrl;
     final hasImage = displayImage != null;
+    final categoryVisuals = CategoryStyle.visualsFor(recipe.category, colors);
+    final isScaled = (_scaleFactor - 1.0).abs() >= 1e-6;
 
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          // App bar with image
           SliverAppBar(
-            expandedHeight: hasImage ? 300 : 120,
+            expandedHeight: hasImage ? 300 : 140,
             pinned: true,
-            // Over a photo the bar sits on a dark scrim, so its contents have to
-            // invert; without one it follows the theme like any other app bar.
             foregroundColor: hasImage ? AppSemanticColors.onScrim : null,
             flexibleSpace: FlexibleSpaceBar(
               title: Text(
@@ -244,24 +255,27 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                           imageUrl: displayImage,
                           fit: BoxFit.cover,
                           placeholder: (context, url) => Container(
-                            color: theme.colorScheme.surfaceContainerHighest,
+                            color: colors.surfaceContainerHighest,
                             child: const Center(
                                 child: CircularProgressIndicator()),
                           ),
                           errorWidget: (context, url, error) => Container(
-                            color: theme.colorScheme.surfaceContainerHighest,
-                            child: const Icon(Icons.restaurant, size: 64),
+                            color: categoryVisuals.background,
+                            child: Icon(
+                              categoryVisuals.icon,
+                              size: 64,
+                              color: categoryVisuals.accent,
+                            ),
                           ),
                         ),
-                        // Gradient overlay for better text readability
-                        Container(
+                        const DecoratedBox(
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
                               colors: [
                                 Colors.transparent,
-                                Colors.black.withValues(alpha: 0.7),
+                                Color(0xB3000000),
                               ],
                             ),
                           ),
@@ -269,37 +283,86 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                       ],
                     )
                   : Container(
-                      color: theme.colorScheme.primaryContainer,
-                      child: Center(
-                        child: Icon(
-                          Icons.restaurant,
-                          size: 64,
-                          color: theme.colorScheme.onPrimaryContainer,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            categoryVisuals.background,
+                            Color.lerp(
+                              categoryVisuals.background,
+                              colors.surface,
+                              0.35,
+                            )!,
+                          ],
                         ),
+                      ),
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          Positioned(
+                            right: -20,
+                            bottom: -24,
+                            child: Icon(
+                              categoryVisuals.icon,
+                              size: 140,
+                              color: categoryVisuals.accent
+                                  .withValues(alpha: 0.14),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
             ),
             actions: [
               IconButton(
                 icon: Icon(
-                  recipe.isFavorite ? Icons.favorite : Icons.favorite_border,
-                  color: recipe.isFavorite
-                      ? Theme.of(context).colorScheme.secondary
-                      : null,
+                  isQueued
+                      ? Icons.event_available
+                      : Icons.calendar_today_outlined,
+                  color: isQueued ? colors.primary : null,
                 ),
-                tooltip: recipe.isFavorite
-                    ? 'Remove from favorites'
-                    : 'Add to favorites',
-                onPressed: () async {
-                  if (recipe.firestoreId == null) return;
-                  final firestoreService = ref.read(firestoreServiceProvider);
-                  await firestoreService.toggleFavorite(
-                      recipe.firestoreId!, !recipe.isFavorite);
-                  await _loadRecipe();
+                tooltip:
+                    isQueued ? 'Remove from This Week' : 'Add to This Week',
+                onPressed: () {
+                  recipe.firestoreId ??= resolvedId;
+                  final added = ref.read(mealQueueProvider.notifier).toggle(
+                        recipe,
+                        servings: _roundedScaledServings(recipe),
+                      );
+                  SnackBarHelper.showInfo(
+                    context,
+                    added
+                        ? 'Added "${recipe.title}" to This Week.'
+                        : 'Removed "${recipe.title}" from This Week.',
+                  );
                 },
               ),
-              if (!_isMine(recipe)) _buildSaveButton(recipe),
-              PopupMenuButton(
+              IconButton(
+                icon: Icon(
+                  isFavorite ? Icons.favorite : Icons.favorite_border,
+                  color: isFavorite ? colors.secondary : null,
+                ),
+                tooltip:
+                    isFavorite ? 'Remove from favorites' : 'Add to favorites',
+                onPressed: () async {
+                  if (!isSignedIn) {
+                    SnackBarHelper.showInfo(
+                        context, 'Sign in to save favorites.');
+                    return;
+                  }
+                  final ok = await ref
+                      .read(firestoreServiceProvider)
+                      .toggleFavorite(resolvedId, !isFavorite);
+                  if (!mounted) return;
+                  if (!ok) {
+                    SnackBarHelper.showError(
+                        context, 'Could not update favorite. Try again.');
+                  }
+                },
+              ),
+              if (isSignedIn && !isMine) _buildSaveButton(recipe),
+              PopupMenuButton<String>(
                 icon: const Icon(Icons.more_vert),
                 itemBuilder: (c) => [
                   const PopupMenuItem(
@@ -312,7 +375,28 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                       ],
                     ),
                   ),
-                  if (!_isMine(recipe))
+                  const PopupMenuItem(
+                    value: 'print',
+                    child: Row(
+                      children: [
+                        Icon(Icons.print_outlined),
+                        SizedBox(width: 8),
+                        Text('Print recipe'),
+                      ],
+                    ),
+                  ),
+                  if (isSignedIn)
+                    PopupMenuItem(
+                      value: 'edit',
+                      child: Row(
+                        children: [
+                          const Icon(Icons.edit_outlined),
+                          const SizedBox(width: 8),
+                          Text(isMine ? 'Edit' : 'Make a copy and edit'),
+                        ],
+                      ),
+                    ),
+                  if (isSignedIn && !isMine)
                     const PopupMenuItem(
                       value: 'report',
                       child: Row(
@@ -323,43 +407,32 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                         ],
                       ),
                     ),
-                  const PopupMenuItem(
-                    value: 'edit',
-                    child: Row(
-                      children: [
-                        Icon(Icons.edit),
-                        SizedBox(width: 8),
-                        Text('Edit'),
-                      ],
+                  if (isSignedIn && (isMine || isAdmin))
+                    PopupMenuItem(
+                      value: 'delete',
+                      child: Row(
+                        children: [
+                          Icon(Icons.delete_outline, color: colors.error),
+                          const SizedBox(width: 8),
+                          Text('Delete',
+                              style: TextStyle(color: colors.error)),
+                        ],
+                      ),
                     ),
-                  ),
-                  PopupMenuItem(
-                    value: 'delete',
-                    child: Row(
-                      children: [
-                        Icon(Icons.delete_outline,
-                            color: Theme.of(context).colorScheme.error),
-                        const SizedBox(width: 8),
-                        Text('Delete',
-                            style: TextStyle(
-                                color: Theme.of(context).colorScheme.error)),
-                      ],
-                    ),
-                  ),
                 ],
                 onSelected: (v) async {
                   if (v == 'groceries') {
-                    await _addToGroceries(recipe);
+                    await GroceryActionHelper.addRecipes(
+                      context,
+                      ref,
+                      [_scaledRecipe(recipe)],
+                    );
+                  } else if (v == 'print') {
+                    _printRecipe(recipe);
                   } else if (v == 'report') {
                     await _reportRecipe(recipe);
                   } else if (v == 'edit') {
-                    // Editing someone else's recipe makes a copy rather than changing
-                    // theirs. The rules would refuse the write anyway; doing it silently
-                    // would be worse than explaining it.
-                    if (!_isMine(recipe)) {
-                      // Router captured before the awaits, the same way the delete path
-                      // below does it — a mounted check on the State does not tell the
-                      // analyzer anything about this builder's context.
+                    if (!isMine) {
                       final router = GoRouter.of(context);
                       final forkedId = await _forkForEditing(recipe);
                       if (forkedId == null || !mounted) return;
@@ -367,7 +440,8 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                           .read(firestoreServiceProvider)
                           .getRecipeById(forkedId);
                       if (!mounted) return;
-                      await router.push<bool>('/recipe/$forkedId/edit', extra: forked);
+                      await router.push<bool>('/recipe/$forkedId/edit',
+                          extra: forked);
                       if (mounted) await _loadRecipe();
                       return;
                     }
@@ -379,7 +453,6 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                       await _loadRecipe();
                     }
                   } else if (v == 'delete') {
-                    if (recipe.firestoreId == null) return;
                     final conf = await showDialog<bool>(
                       context: context,
                       builder: (c) => AlertDialog(
@@ -394,8 +467,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                           FilledButton(
                             onPressed: () => Navigator.pop(c, true),
                             style: FilledButton.styleFrom(
-                              backgroundColor:
-                                  Theme.of(context).colorScheme.error,
+                              backgroundColor: colors.error,
                             ),
                             child: const Text('Delete'),
                           ),
@@ -408,7 +480,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                       final router = GoRouter.of(context);
                       final firestoreService =
                           ref.read(firestoreServiceProvider);
-                      await firestoreService.deleteRecipe(recipe.firestoreId!);
+                      await firestoreService.deleteRecipe(resolvedId);
                       if (!mounted) return;
                       router.go('/');
                     }
@@ -438,7 +510,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                               icon: Icons.schedule,
                               label: 'Prep',
                               value: recipe.prepTimeMinutes != null
-                                  ? '${recipe.prepTimeMinutes}m'
+                                  ? _formatDuration(recipe.prepTimeMinutes!)
                                   : '-',
                             ),
                           ),
@@ -448,16 +520,37 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                               icon: Icons.timer,
                               label: 'Cook',
                               value: recipe.cookTimeMinutes != null
-                                  ? '${recipe.cookTimeMinutes}m'
+                                  ? _formatDuration(recipe.cookTimeMinutes!)
                                   : '-',
                             ),
                           ),
                           const SizedBox(width: 8),
                           Expanded(
-                            child: _InfoCard(
-                              icon: Icons.restaurant,
-                              label: 'Servings',
-                              value: '${recipe.servings}',
+                            child: _ServingsScalerCard(
+                              servingsDisplay: _formattedServingsCount(recipe),
+                              isScaled: isScaled,
+                              onDecrement: () {
+                                final base = _baseServings(recipe);
+                                final current = (base * _scaleFactor).round();
+                                if (current > 1) {
+                                  setState(() {
+                                    _scaleFactor = (current - 1) / base;
+                                  });
+                                } else if (_scaleFactor > 0.5) {
+                                  setState(() => _scaleFactor = 0.5);
+                                }
+                              },
+                              onIncrement: () {
+                                final base = _baseServings(recipe);
+                                final current = (base * _scaleFactor).round();
+                                final next =
+                                    _scaleFactor < 1.0 ? 1 : current + 1;
+                                if (next <= 1000) {
+                                  setState(() {
+                                    _scaleFactor = next / base;
+                                  });
+                                }
+                              },
                             ),
                           ),
                         ],
@@ -473,13 +566,13 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Icon(Icons.access_time,
-                                    size: 20, color: theme.colorScheme.primary),
+                                    size: 20, color: colors.primary),
                                 const SizedBox(width: 8),
                                 Text(
-                                  'Total: ${totalTime}m',
+                                  'Total: ${_formatDuration(totalTime)}',
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     fontWeight: FontWeight.bold,
-                                    color: theme.colorScheme.primary,
+                                    color: colors.primary,
                                   ),
                                 ),
                               ],
@@ -490,31 +583,8 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
 
                       const SizedBox(height: 16),
 
-                      // Metadata chips
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          Chip(
-                            avatar: Icon(
-                              Icons.bar_chart,
-                              size: 16,
-                              color: _difficultyAccent(recipe.difficulty),
-                            ),
-                            label: Text(_difficultyLabel(recipe.difficulty)),
-                          ),
-                          if (recipe.category != null)
-                            Chip(
-                              avatar: const Icon(Icons.category, size: 18),
-                              label: Text(recipe.category!),
-                            ),
-                          if (recipe.cuisine != null)
-                            Chip(
-                              avatar: const Icon(Icons.public, size: 18),
-                              label: Text(recipe.cuisine!),
-                            ),
-                        ],
-                      ),
+                      // Metadata chips (difficulty, category, cuisine, author, source)
+                      _buildMetadataWrap(recipe, theme),
 
                       const SizedBox(height: 24),
 
@@ -528,14 +598,14 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                         const SizedBox(height: 24),
                       ],
 
-                      // Tags
+                      // Clickable tags
                       if (recipe.tags != null && recipe.tags!.isNotEmpty) ...[
                         const Divider(),
                         const SizedBox(height: 16),
                         Row(
                           children: [
-                            Icon(Icons.local_offer,
-                                size: 20, color: theme.colorScheme.secondary),
+                            Icon(Icons.local_offer_outlined,
+                                size: 20, color: colors.secondary),
                             const SizedBox(width: 8),
                             Text(
                               'Tags',
@@ -550,72 +620,98 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                           spacing: 8,
                           runSpacing: 8,
                           children: recipe.tags!
-                              .map((tag) => Chip(
-                                    label: Text(tag),
-                                    materialTapTargetSize:
-                                        MaterialTapTargetSize.shrinkWrap,
-                                    labelStyle: const TextStyle(fontSize: 12),
-                                  ))
+                              .map(
+                                (tag) => ActionChip(
+                                  label: Text(tag),
+                                  tooltip: 'Filter by "$tag"',
+                                  materialTapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
+                                  onPressed: () {
+                                    ref
+                                        .read(selectedTagProvider.notifier)
+                                        .state = tag;
+                                    context.go('/');
+                                  },
+                                ),
+                              )
                               .toList(),
                         ),
                         const SizedBox(height: 24),
                       ],
 
-                      // Ingredients
+                      // Ingredients + Scale bar
                       const Divider(),
                       const SizedBox(height: 16),
-                      Row(
+                      Wrap(
+                        spacing: 12,
+                        runSpacing: 8,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        alignment: WrapAlignment.spaceBetween,
                         children: [
-                          Icon(Icons.shopping_basket,
-                              size: 24, color: theme.colorScheme.primary),
-                          const SizedBox(width: 12),
-                          Text(
-                            'Ingredients',
-                            style: theme.textTheme.headlineSmall?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.shopping_basket_outlined,
+                                  size: 24, color: colors.primary),
+                              const SizedBox(width: 12),
+                              Text(
+                                'Ingredients',
+                                style:
+                                    theme.textTheme.headlineSmall?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              Text(
+                                '${recipe.ingredients.length} items',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: colors.secondary,
+                                ),
+                              ),
+                            ],
                           ),
-                          const Spacer(),
-                          Text(
-                            '${recipe.ingredients.length} items',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.secondary,
-                            ),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              _buildScalePresetChip('1/2x', 0.5),
+                              const SizedBox(width: 6),
+                              _buildScalePresetChip('1x', 1.0),
+                              const SizedBox(width: 6),
+                              _buildScalePresetChip('2x', 2.0),
+                              const SizedBox(width: 6),
+                              _buildScalePresetChip('3x', 3.0),
+                              if (_checkedIngredients.isNotEmpty) ...[
+                                const SizedBox(width: 8),
+                                TextButton(
+                                  onPressed: () =>
+                                      setState(_checkedIngredients.clear),
+                                  child: const Text('Clear checked'),
+                                ),
+                              ],
+                            ],
                           ),
                         ],
                       ),
                       const SizedBox(height: 16),
                       Card(
                         child: Padding(
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8, vertical: 8),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children:
                                 recipe.ingredients.asMap().entries.map((entry) {
-                              final i = entry.value;
-                              final isLast =
-                                  entry.key == recipe.ingredients.length - 1;
-                              return Padding(
-                                padding:
-                                    EdgeInsets.only(bottom: isLast ? 0 : 12),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Icon(
-                                      Icons.circle,
-                                      size: 8,
-                                      color: theme.colorScheme.primary,
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Expanded(
-                                      child: Text(
-                                        '${_formatIngredientAmount(i)} ${i.name}'
-                                            .trim(),
-                                        style: theme.textTheme.bodyLarge,
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                              final idx = entry.key;
+                              final scaledIng = RecipeScaler.scaleIngredient(
+                                entry.value,
+                                _scaleFactor,
+                              );
+                              final checked = _checkedIngredients.contains(idx);
+                              return _buildIngredientRow(
+                                index: idx,
+                                ingredient: scaledIng,
+                                checked: checked,
+                                theme: theme,
                               );
                             }).toList(),
                           ),
@@ -630,7 +726,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                       Row(
                         children: [
                           Icon(Icons.format_list_numbered,
-                              size: 24, color: theme.colorScheme.primary),
+                              size: 24, color: colors.primary),
                           const SizedBox(width: 12),
                           Text(
                             'Instructions',
@@ -642,7 +738,7 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                           Text(
                             '${recipe.steps.length} steps',
                             style: theme.textTheme.bodySmall?.copyWith(
-                              color: theme.colorScheme.secondary,
+                              color: colors.secondary,
                             ),
                           ),
                         ],
@@ -657,7 +753,13 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                         final timerMinutes = step.timerSeconds != null
                             ? step.timerSeconds! ~/ 60
                             : null;
-                        final stepIngredients = step.ingredientsForStep ?? [];
+                        final detectedTimers = step.timerSeconds == null
+                            ? StepTimerDetector.detect(step.description)
+                            : const <DetectedTimer>[];
+                        final stepIngredients = (step.ingredientsForStep ?? [])
+                            .map((i) =>
+                                RecipeScaler.scaleIngredient(i, _scaleFactor))
+                            .toList();
                         return Card(
                           margin: const EdgeInsets.only(bottom: 16),
                           child: Padding(
@@ -667,14 +769,12 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                               children: [
                                 CircleAvatar(
                                   radius: 20,
-                                  backgroundColor:
-                                      theme.colorScheme.primaryContainer,
+                                  backgroundColor: colors.primaryContainer,
                                   child: Text(
                                     '${step.stepNumber}',
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
-                                      color:
-                                          theme.colorScheme.onPrimaryContainer,
+                                      color: colors.onPrimaryContainer,
                                     ),
                                   ),
                                 ),
@@ -727,22 +827,50 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                                         Row(
                                           children: [
                                             Icon(
-                                              Icons.timer,
+                                              Icons.timer_outlined,
                                               size: 16,
-                                              color:
-                                                  theme.colorScheme.secondary,
+                                              color: colors.secondary,
                                             ),
                                             const SizedBox(width: 4),
                                             Text(
                                               '$timerMinutes minutes${step.timerLabel != null ? ' · ${step.timerLabel}' : ''}',
                                               style: theme.textTheme.bodyMedium
                                                   ?.copyWith(
-                                                color:
-                                                    theme.colorScheme.secondary,
+                                                color: colors.secondary,
                                                 fontWeight: FontWeight.w500,
                                               ),
                                             ),
                                           ],
+                                        ),
+                                      ] else if (detectedTimers.isNotEmpty) ...[
+                                        const SizedBox(height: 10),
+                                        Wrap(
+                                          spacing: 8,
+                                          runSpacing: 6,
+                                          children: detectedTimers
+                                              .map(
+                                                (t) => Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  children: [
+                                                    Icon(
+                                                      Icons.timer_outlined,
+                                                      size: 15,
+                                                      color: colors.secondary,
+                                                    ),
+                                                    const SizedBox(width: 4),
+                                                    Text(
+                                                      '${t.label} timer in Cooking Mode',
+                                                      style: theme.textTheme
+                                                          .labelMedium
+                                                          ?.copyWith(
+                                                        color: colors.secondary,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              )
+                                              .toList(),
                                         ),
                                       ],
                                       if (!hasDescription &&
@@ -763,16 +891,17 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                       }),
 
                       // Notes
-                      if (recipe.notes != null && recipe.notes!.isNotEmpty) ...[
+                      if (recipe.notes != null &&
+                          recipe.notes!.trim().isNotEmpty) ...[
                         const Divider(),
                         const SizedBox(height: 16),
                         Row(
                           children: [
-                            Icon(Icons.note,
-                                size: 20, color: theme.colorScheme.secondary),
+                            Icon(Icons.notes_outlined,
+                                size: 20, color: colors.secondary),
                             const SizedBox(width: 8),
                             Text(
-                              'Chef\'s Notes',
+                              "Chef's Notes",
                               style: theme.textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.bold,
                               ),
@@ -781,21 +910,21 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
                         ),
                         const SizedBox(height: 12),
                         Card(
-                          color: theme.colorScheme.secondaryContainer
-                              .withValues(alpha: 0.3),
+                          color:
+                              colors.secondaryContainer.withValues(alpha: 0.3),
                           child: Padding(
                             padding: const EdgeInsets.all(16),
                             child: Text(
                               recipe.notes!,
                               style: theme.textTheme.bodyMedium?.copyWith(
-                                fontStyle: FontStyle.italic,
+                                height: 1.55,
                               ),
                             ),
                           ),
                         ),
                       ],
 
-                      const SizedBox(height: 80), // Space for FAB
+                      const SizedBox(height: 80),
                     ],
                   ),
                 ),
@@ -806,17 +935,187 @@ class _RecipeDetailScreenState extends ConsumerState<RecipeDetailScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push(
-            '/recipe/${recipe.firestoreId ?? widget.recipeId}/cook',
-            extra: recipe),
+          '/recipe/$resolvedId/cook',
+          extra: _scaledRecipe(recipe),
+        ),
         icon: const Icon(Icons.restaurant_menu),
-        label: const Text('Start Cooking'),
+        label: Text(
+          isScaled
+              ? 'Start Cooking (${_formattedServingsCount(recipe)} servings)'
+              : 'Start Cooking',
+        ),
         heroTag: 'cook_button',
       ),
     );
   }
 
-  /// A single muted accent per difficulty, drawn from the theme rather than
-  /// traffic-light colours.
+  Widget _buildMetadataWrap(Recipe recipe, ThemeData theme) {
+    final colors = theme.colorScheme;
+    final source = (recipe.source ?? '').trim();
+    final isUrlSource =
+        source.startsWith('https://') || source.startsWith('http://');
+    final author = (recipe.createdByName ?? '').trim();
+
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        Chip(
+          avatar: Icon(
+            Icons.bar_chart,
+            size: 16,
+            color: _difficultyAccent(recipe.difficulty),
+          ),
+          label: Text(_difficultyLabel(recipe.difficulty)),
+        ),
+        if (recipe.category != null && recipe.category!.trim().isNotEmpty)
+          ActionChip(
+            avatar: Icon(CategoryStyle.iconFor(recipe.category), size: 18),
+            label: Text(recipe.category!),
+            tooltip: 'Filter by ${recipe.category}',
+            onPressed: () {
+              ref.read(selectedCategoryProvider.notifier).state =
+                  recipe.category;
+              context.go('/');
+            },
+          ),
+        if (recipe.cuisine != null && recipe.cuisine!.trim().isNotEmpty)
+          Chip(
+            avatar: const Icon(Icons.public, size: 18),
+            label: Text(recipe.cuisine!),
+          ),
+        if (author.isNotEmpty)
+          Chip(
+            avatar: const Icon(Icons.person_outline, size: 18),
+            label: Text('By $author'),
+          ),
+        if (source.isNotEmpty)
+          isUrlSource
+              ? ActionChip(
+                  avatar: Icon(Icons.open_in_new,
+                      size: 16, color: colors.primary),
+                  label: Text(_shortenUrl(source)),
+                  tooltip: source,
+                  onPressed: () => WebHelpers.openExternalUrl(source),
+                )
+              : Chip(
+                  avatar: const Icon(Icons.menu_book_outlined, size: 17),
+                  label: Text(source),
+                ),
+      ],
+    );
+  }
+
+  String _shortenUrl(String url) {
+    final uri = Uri.tryParse(url);
+    if (uri == null || uri.host.isEmpty) return 'Source';
+    return uri.host.replaceFirst(RegExp(r'^www\.'), '');
+  }
+
+  Widget _buildScalePresetChip(String label, double factor) {
+    final selected = (_scaleFactor - factor).abs() < 1e-4;
+    return ChoiceChip(
+      label: Text(label),
+      selected: selected,
+      showCheckmark: false,
+      visualDensity: VisualDensity.compact,
+      onSelected: (_) => setState(() => _scaleFactor = factor),
+    );
+  }
+
+  Widget _buildIngredientRow({
+    required int index,
+    required Ingredient ingredient,
+    required bool checked,
+    required ThemeData theme,
+  }) {
+    final colors = theme.colorScheme;
+    final amountText = _formatIngredientAmount(ingredient);
+    final note = (ingredient.notes ?? '').trim();
+
+    return InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: () {
+        setState(() {
+          if (checked) {
+            _checkedIngredients.remove(index);
+          } else {
+            _checkedIngredients.add(index);
+          }
+        });
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: 24,
+              height: 24,
+              child: Checkbox(
+                value: checked,
+                onChanged: (_) {
+                  setState(() {
+                    if (checked) {
+                      _checkedIngredients.remove(index);
+                    } else {
+                      _checkedIngredients.add(index);
+                    }
+                  });
+                },
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  RichText(
+                    text: TextSpan(
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        decoration:
+                            checked ? TextDecoration.lineThrough : null,
+                        color: checked
+                            ? colors.onSurfaceVariant
+                            : colors.onSurface,
+                      ),
+                      children: [
+                        if (amountText.isNotEmpty)
+                          TextSpan(
+                            text: '$amountText ',
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                        TextSpan(text: ingredient.name),
+                      ],
+                    ),
+                  ),
+                  if (note.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(
+                        note,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colors.onSurfaceVariant,
+                          fontStyle: FontStyle.italic,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static String _formatDuration(int minutes) {
+    if (minutes < 60) return '${minutes}m';
+    final h = minutes ~/ 60;
+    final m = minutes % 60;
+    return m == 0 ? '${h}h' : '${h}h ${m}m';
+  }
+
   Color _difficultyAccent(DifficultyLevel difficulty) {
     final status = context.statusColors;
     switch (difficulty) {
@@ -893,6 +1192,86 @@ class _InfoCard extends StatelessWidget {
               label,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.secondary,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ServingsScalerCard extends StatelessWidget {
+  const _ServingsScalerCard({
+    required this.servingsDisplay,
+    required this.isScaled,
+    required this.onDecrement,
+    required this.onIncrement,
+  });
+
+  final String servingsDisplay;
+  final bool isScaled;
+  final VoidCallback onDecrement;
+  final VoidCallback onIncrement;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Card(
+      color: isScaled
+          ? colors.primaryContainer.withValues(alpha: 0.45)
+          : null,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+        child: Column(
+          children: [
+            Icon(Icons.restaurant, size: 22, color: colors.primary),
+            const SizedBox(height: 2),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SizedBox(
+                  width: 28,
+                  height: 28,
+                  child: IconButton(
+                    padding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    iconSize: 18,
+                    tooltip: 'Fewer servings',
+                    onPressed: onDecrement,
+                    icon: const Icon(Icons.remove_circle_outline),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Text(
+                    servingsDisplay,
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                SizedBox(
+                  width: 28,
+                  height: 28,
+                  child: IconButton(
+                    padding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
+                    iconSize: 18,
+                    tooltip: 'More servings',
+                    onPressed: onIncrement,
+                    icon: const Icon(Icons.add_circle_outline),
+                  ),
+                ),
+              ],
+            ),
+            Text(
+              isScaled ? 'Servings (scaled)' : 'Servings',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: isScaled ? colors.primary : colors.secondary,
+                fontWeight: isScaled ? FontWeight.w600 : null,
               ),
             ),
           ],

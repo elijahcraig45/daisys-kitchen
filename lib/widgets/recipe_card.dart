@@ -1,24 +1,28 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:recipe_keeper/models/recipe.dart';
+import 'package:recipe_keeper/utils/category_style.dart';
 
 /// Grid tile for a single recipe.
-///
-/// Metadata is rendered as a quiet single-accent row rather than a run of
-/// coloured chips, so a wall of cards reads as one calm surface.
 class RecipeCard extends StatelessWidget {
   const RecipeCard({
     super.key,
     required this.recipe,
     required this.onTap,
+    this.isQueued = false,
+    this.onToggleQueue,
   });
 
   final Recipe recipe;
   final VoidCallback onTap;
+  final bool isQueued;
+  final VoidCallback? onToggleQueue;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final categoryLabel = (recipe.category ?? '').trim();
 
     return Card(
       child: InkWell(
@@ -32,18 +36,48 @@ class RecipeCard extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   _Image(recipe: recipe),
-                  if (recipe.isFavorite)
+                  if (categoryLabel.isNotEmpty)
                     Positioned(
                       top: 10,
-                      right: 10,
-                      child: _Badge(
-                        child: Icon(
-                          Icons.favorite,
-                          size: 14,
-                          color: colors.secondary,
-                        ),
-                      ),
+                      left: 10,
+                      child: _CategoryPill(category: categoryLabel),
                     ),
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (onToggleQueue != null)
+                          _ActionBadge(
+                            tooltip: isQueued
+                                ? 'Remove from This Week'
+                                : 'Add to This Week',
+                            onPressed: onToggleQueue!,
+                            isActive: isQueued,
+                            child: Icon(
+                              isQueued
+                                  ? Icons.event_available
+                                  : Icons.calendar_today_outlined,
+                              size: 14,
+                              color: isQueued
+                                  ? colors.onPrimary
+                                  : colors.onSurfaceVariant,
+                            ),
+                          ),
+                        if (recipe.isFavorite) ...[
+                          const SizedBox(width: 6),
+                          _Badge(
+                            child: Icon(
+                              Icons.favorite,
+                              size: 14,
+                              color: colors.secondary,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -91,31 +125,123 @@ class _Image extends StatelessWidget {
   Widget build(BuildContext context) {
     final url = recipe.displayImageUrl;
     if (url == null || url.isEmpty) {
-      return const _ImagePlaceholder();
+      return _CategoryArt(recipe: recipe);
     }
 
-    return Image.network(
-      url,
+    return CachedNetworkImage(
+      imageUrl: url,
       fit: BoxFit.cover,
-      errorBuilder: (context, error, stackTrace) => const _ImagePlaceholder(),
+      placeholder: (context, _) => _CategoryArt(recipe: recipe),
+      errorWidget: (context, _, __) => _CategoryArt(recipe: recipe),
     );
   }
 }
 
-class _ImagePlaceholder extends StatelessWidget {
-  const _ImagePlaceholder();
+class _CategoryArt extends StatelessWidget {
+  const _CategoryArt({required this.recipe});
+
+  final Recipe recipe;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final visuals = CategoryStyle.visualsFor(recipe.category, colors);
+    final cuisine = (recipe.cuisine ?? '').trim();
+
     return Container(
-      color: colors.surfaceContainerHigh,
-      child: Center(
-        child: Icon(
-          Icons.restaurant_menu,
-          size: 36,
-          color: colors.onSurfaceVariant.withValues(alpha: 0.5),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            visuals.background,
+            Color.lerp(visuals.background, colors.surfaceContainerLowest, 0.28)!,
+          ],
         ),
+      ),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Positioned(
+            right: -14,
+            bottom: -14,
+            child: Icon(
+              visuals.icon,
+              size: 104,
+              color: visuals.accent.withValues(alpha: 0.12),
+            ),
+          ),
+          Center(
+            child: Container(
+              width: 60,
+              height: 60,
+              decoration: BoxDecoration(
+                color: colors.surfaceContainerLowest.withValues(alpha: 0.78),
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: visuals.accent.withValues(alpha: 0.28),
+                ),
+              ),
+              child: Icon(
+                visuals.icon,
+                size: 28,
+                color: visuals.accent,
+              ),
+            ),
+          ),
+          if (cuisine.isNotEmpty)
+            Positioned(
+              left: 12,
+              bottom: 10,
+              child: Text(
+                cuisine,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: visuals.foreground.withValues(alpha: 0.8),
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CategoryPill extends StatelessWidget {
+  const _CategoryPill({required this.category});
+
+  final String category;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLowest.withValues(alpha: 0.9),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: colors.outlineVariant),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            CategoryStyle.iconFor(category),
+            size: 13,
+            color: colors.primary,
+          ),
+          const SizedBox(width: 5),
+          Text(
+            category,
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: colors.onSurface,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -132,11 +258,51 @@ class _Badge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
-        color: colors.surfaceContainerLowest,
+        color: colors.surfaceContainerLowest.withValues(alpha: 0.92),
         shape: BoxShape.circle,
         border: Border.all(color: colors.outlineVariant),
       ),
       child: child,
+    );
+  }
+}
+
+class _ActionBadge extends StatelessWidget {
+  const _ActionBadge({
+    required this.child,
+    required this.tooltip,
+    required this.onPressed,
+    required this.isActive,
+  });
+
+  final Widget child;
+  final String tooltip;
+  final VoidCallback onPressed;
+  final bool isActive;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: isActive
+            ? colors.primary
+            : colors.surfaceContainerLowest.withValues(alpha: 0.92),
+        shape: CircleBorder(
+          side: BorderSide(
+            color: isActive ? colors.primary : colors.outlineVariant,
+          ),
+        ),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onPressed,
+          child: Padding(
+            padding: const EdgeInsets.all(7),
+            child: child,
+          ),
+        ),
+      ),
     );
   }
 }

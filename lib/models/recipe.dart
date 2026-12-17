@@ -156,6 +156,12 @@ class Recipe {
       isFavorite: isFavorite ?? this.isFavorite,
     );
     updated.firestoreId = firestoreId;
+    updated.cachedImageUrl = cachedImageUrl;
+    updated.visibility = visibility;
+    updated.householdId = householdId;
+    updated.forkedFrom = forkedFrom;
+    updated.createdBy = createdBy;
+    updated.createdByName = createdByName;
     updated.createdAt = createdAt;
     updated.updatedAt = DateTime.now();
     updated.ingredients.addAll(ingredients);

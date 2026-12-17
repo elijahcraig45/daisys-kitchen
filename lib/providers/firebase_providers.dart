@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:recipe_keeper/providers/meal_plan_provider.dart';
 import 'package:recipe_keeper/services/auth_service.dart';
 import 'package:recipe_keeper/services/firestore_service.dart';
 import 'package:recipe_keeper/services/grocery_service.dart';
@@ -7,12 +8,18 @@ import 'package:recipe_keeper/services/household_service.dart';
 import 'package:recipe_keeper/models/recipe.dart';
 import '../services/image_cache_service.dart';
 
-// Filter state providers for Firestore
+enum RecipeSortOrder { newest, quickest, alphabetical }
+
+// Filter and sort state providers for Firestore
 final searchQueryProvider = StateProvider<String>((ref) => '');
 final selectedCategoryProvider = StateProvider<String?>((ref) => null);
 final selectedDifficultyProvider =
     StateProvider<DifficultyLevel?>((ref) => null);
+final selectedTagProvider = StateProvider<String?>((ref) => null);
 final showFavoritesOnlyProvider = StateProvider<bool>((ref) => false);
+final showMealQueueOnlyProvider = StateProvider<bool>((ref) => false);
+final recipeSortOrderProvider =
+    StateProvider<RecipeSortOrder>((ref) => RecipeSortOrder.newest);
 
 /// Auth service provider
 final authServiceProvider = Provider<AuthService>((ref) => AuthService());
@@ -55,7 +62,8 @@ final recipesStreamProvider = StreamProvider<List<Recipe>>((ref) {
 });
 
 /// Households: create, invite, join, leave.
-final householdServiceProvider = Provider<HouseholdService>((ref) => HouseholdService());
+final householdServiceProvider =
+    Provider<HouseholdService>((ref) => HouseholdService());
 
 /// The signed-in user's household, or null.
 final myHouseholdProvider = StreamProvider<Household?>((ref) {
@@ -72,7 +80,8 @@ final recipeScopeProvider =
     StateProvider<RecipeScope>((ref) => RecipeScope.community);
 
 /// The household grocery list.
-final groceryServiceProvider = Provider<GroceryService>((ref) => GroceryService());
+final groceryServiceProvider =
+    Provider<GroceryService>((ref) => GroceryService());
 
 /// Items on a household's list. Family-scoped by household id, so the stream is torn
 /// down and rebuilt if someone joins or leaves rather than watching a stale list.
@@ -94,35 +103,29 @@ final favoriteIdsProvider = StreamProvider<Set<String>>((ref) {
   return ref.watch(firestoreServiceProvider).watchFavoriteIds();
 });
 
-/// Filtered recipes provider for Firestore
-final firestoreFilteredRecipesProvider = Provider<List<Recipe>>((ref) {
+/// Recipes belonging to the active [RecipeScope], before search/category/tag filters.
+///
+/// Kept separate so sidebar category counts reflect the active shelf (`Community`,
+/// `Mine`, or `Household`) rather than counting across shelves you are not viewing.
+final scopedRecipesProvider = Provider<List<Recipe>>((ref) {
   final recipesAsync = ref.watch(recipesStreamProvider);
-  final favoriteIds = ref.watch(favoriteIdsProvider).valueOrNull ?? const <String>{};
-  final searchQuery = ref.watch(searchQueryProvider);
-  final selectedCategory = ref.watch(selectedCategoryProvider);
-  final selectedDifficulty = ref.watch(selectedDifficultyProvider);
-  final showFavoritesOnly = ref.watch(showFavoritesOnlyProvider);
+  final favoriteIds =
+      ref.watch(favoriteIdsProvider).valueOrNull ?? const <String>{};
   final scope = ref.watch(recipeScopeProvider);
   final myUid = ref.watch(currentUserProvider).valueOrNull?.uid;
   final myHouseholdId = ref.watch(myHouseholdProvider).valueOrNull?.id;
-  final savedIds = ref.watch(savedRecipeIdsProvider).valueOrNull ?? const <String>{};
+  final savedIds =
+      ref.watch(savedRecipeIdsProvider).valueOrNull ?? const <String>{};
 
   return recipesAsync.when(
     data: (recipes) {
-      // Stamped from the viewer's own favourites, since the document no longer carries
-      // it. Done here so every screen reading this provider sees the same answer.
       for (final recipe in recipes) {
-        recipe.isFavorite =
-            recipe.firestoreId != null && favoriteIds.contains(recipe.firestoreId);
+        recipe.isFavorite = recipe.firestoreId != null &&
+            favoriteIds.contains(recipe.firestoreId);
       }
-      // The stream carries everything this viewer may see; the scope decides which
-      // slice is on screen. Filtered here rather than in a screen so every surface
-      // agrees about what "mine" means.
-      var filtered = recipes.where((r) {
+      return recipes.where((r) {
         switch (scope) {
           case RecipeScope.mine:
-            // Mine is what I wrote plus what I saved from the community — the shelf,
-            // not the authorship.
             return r.createdBy == myUid ||
                 (r.firestoreId != null && savedIds.contains(r.firestoreId));
           case RecipeScope.household:
@@ -133,38 +136,76 @@ final firestoreFilteredRecipesProvider = Provider<List<Recipe>>((ref) {
             return r.visibility == 'public';
         }
       }).toList();
-
-      // Search filter — matches what the search field advertises: name,
-      // ingredients and tags, plus description, category and cuisine.
-      if (searchQuery.isNotEmpty) {
-        final query = searchQuery.toLowerCase();
-        filtered = filtered.where((recipe) => _matches(recipe, query)).toList();
-      }
-
-      // Category filter
-      if (selectedCategory != null) {
-        final category = selectedCategory.toLowerCase();
-        filtered = filtered
-            .where((r) => r.category?.toLowerCase() == category)
-            .toList();
-      }
-
-      // Difficulty filter
-      if (selectedDifficulty != null) {
-        filtered =
-            filtered.where((r) => r.difficulty == selectedDifficulty).toList();
-      }
-
-      // Favorites filter
-      if (showFavoritesOnly) {
-        filtered = filtered.where((r) => r.isFavorite).toList();
-      }
-
-      return filtered;
     },
-    loading: () => [],
-    error: (_, __) => [],
+    loading: () => const [],
+    error: (_, __) => const [],
   );
+});
+
+/// Filtered and sorted recipes for the home grid.
+final firestoreFilteredRecipesProvider = Provider<List<Recipe>>((ref) {
+  final scoped = ref.watch(scopedRecipesProvider);
+  final searchQuery = ref.watch(searchQueryProvider);
+  final selectedCategory = ref.watch(selectedCategoryProvider);
+  final selectedDifficulty = ref.watch(selectedDifficultyProvider);
+  final selectedTag = ref.watch(selectedTagProvider);
+  final showFavoritesOnly = ref.watch(showFavoritesOnlyProvider);
+  final showMealQueueOnly = ref.watch(showMealQueueOnlyProvider);
+  final queuedIds = ref.watch(queuedRecipeIdsProvider);
+  final sortOrder = ref.watch(recipeSortOrderProvider);
+
+  var filtered = List<Recipe>.from(scoped);
+
+  if (searchQuery.isNotEmpty) {
+    final query = searchQuery.toLowerCase();
+    filtered = filtered.where((recipe) => _matches(recipe, query)).toList();
+  }
+
+  if (selectedCategory != null) {
+    final category = selectedCategory.toLowerCase();
+    filtered =
+        filtered.where((r) => r.category?.toLowerCase() == category).toList();
+  }
+
+  if (selectedDifficulty != null) {
+    filtered =
+        filtered.where((r) => r.difficulty == selectedDifficulty).toList();
+  }
+
+  if (selectedTag != null && selectedTag.isNotEmpty) {
+    final tag = selectedTag.toLowerCase();
+    filtered = filtered
+        .where((r) => r.tags?.any((t) => t.toLowerCase() == tag) ?? false)
+        .toList();
+  }
+
+  if (showFavoritesOnly) {
+    filtered = filtered.where((r) => r.isFavorite).toList();
+  }
+
+  if (showMealQueueOnly) {
+    filtered = filtered
+        .where((r) => r.firestoreId != null && queuedIds.contains(r.firestoreId))
+        .toList();
+  }
+
+  switch (sortOrder) {
+    case RecipeSortOrder.newest:
+      filtered.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    case RecipeSortOrder.quickest:
+      filtered.sort((a, b) {
+        // Recipes with no recorded time sort after timed ones rather than claiming 0 min.
+        final timeA = a.totalTimeMinutes > 0 ? a.totalTimeMinutes : 999999;
+        final timeB = b.totalTimeMinutes > 0 ? b.totalTimeMinutes : 999999;
+        final cmp = timeA.compareTo(timeB);
+        return cmp != 0 ? cmp : a.title.compareTo(b.title);
+      });
+    case RecipeSortOrder.alphabetical:
+      filtered.sort(
+          (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+  }
+
+  return filtered;
 });
 
 bool _matches(Recipe recipe, String query) {
@@ -179,24 +220,24 @@ bool _matches(Recipe recipe, String query) {
       recipe.ingredients.any((i) => contains(i.name));
 }
 
-/// Categories provider (extracts unique categories from recipes)
-final categoriesProvider = Provider<List<String>>((ref) {
-  final recipesAsync = ref.watch(recipesStreamProvider);
+/// Recipe count per category in the active [RecipeScope].
+final categoryCountsProvider = Provider<Map<String, int>>((ref) {
+  final scoped = ref.watch(scopedRecipesProvider);
+  final counts = <String, int>{};
+  for (final recipe in scoped) {
+    final cat = recipe.category?.trim();
+    if (cat != null && cat.isNotEmpty) {
+      counts[cat] = (counts[cat] ?? 0) + 1;
+    }
+  }
+  return counts;
+});
 
-  return recipesAsync.when(
-    data: (recipes) {
-      final categories = recipes
-          .map((r) => r.category)
-          .where((c) => c != null && c.isNotEmpty)
-          .map((c) => c!)
-          .toSet()
-          .toList();
-      categories.sort();
-      return categories;
-    },
-    loading: () => [],
-    error: (_, __) => [],
-  );
+/// Unique sorted categories in the active [RecipeScope].
+final categoriesProvider = Provider<List<String>>((ref) {
+  final counts = ref.watch(categoryCountsProvider);
+  final categories = counts.keys.toList()..sort();
+  return categories;
 });
 
 /// Re-hosting of external recipe images. A single instance, because it remembers which

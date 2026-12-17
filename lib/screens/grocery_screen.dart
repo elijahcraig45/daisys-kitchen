@@ -3,11 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../providers/firebase_providers.dart';
+import '../providers/meal_plan_provider.dart';
 import '../services/grocery_service.dart';
+import '../services/household_service.dart';
 import '../theme/app_theme.dart';
+import '../utils/grocery_action_helper.dart';
 import '../utils/snackbar_helper.dart';
 
-/// The household's grocery list, grouped by store section.
+/// The grocery list, grouped by store section.
+///
+/// Syncs through the user's household when they belong to one, and works locally
+/// in the browser otherwise — with one-tap upgrade to a synced kitchen list.
 class GroceryScreen extends ConsumerStatefulWidget {
   const GroceryScreen({super.key});
 
@@ -17,11 +23,56 @@ class GroceryScreen extends ConsumerStatefulWidget {
 
 class _GroceryScreenState extends ConsumerState<GroceryScreen> {
   final _addController = TextEditingController();
+  bool _creatingKitchen = false;
 
   @override
   void dispose() {
     _addController.dispose();
     super.dispose();
+  }
+
+  Future<void> _createPersonalKitchen() async {
+    if (_creatingKitchen) return;
+    final user = ref.read(currentUserProvider).valueOrNull;
+    if (user == null) return;
+
+    setState(() => _creatingKitchen = true);
+    try {
+      final name =
+          GroceryActionHelper.defaultKitchenName(user.displayName ?? user.email);
+      final householdId = await ref.read(householdServiceProvider).create(name);
+      if (!mounted) return;
+      if (householdId == null) {
+        SnackBarHelper.showError(context, 'Could not create your synced list.');
+        return;
+      }
+
+      // Carry over anything already jotted down in this browser so nothing is lost.
+      final localItems = ref.read(localGroceryProvider);
+      if (localItems.isNotEmpty) {
+        final service = ref.read(groceryServiceProvider);
+        for (final item in localItems) {
+          final line = [item.quantityLabel, item.display]
+              .where((s) => s.trim().isNotEmpty)
+              .join(' ');
+          await service.addManual(householdId, line);
+        }
+        for (final item in localItems) {
+          ref.read(localGroceryProvider.notifier).remove(item.id);
+        }
+      }
+
+      if (!mounted) return;
+      SnackBarHelper.showSuccess(
+        context,
+        'Created "$name" for synced groceries.',
+      );
+    } on HouseholdException catch (e) {
+      if (!mounted) return;
+      SnackBarHelper.showError(context, e.message);
+    } finally {
+      if (mounted) setState(() => _creatingKitchen = false);
+    }
   }
 
   @override
@@ -32,59 +83,42 @@ class _GroceryScreenState extends ConsumerState<GroceryScreen> {
       appBar: AppBar(
         title: const Text('Groceries'),
         actions: [
-          if (household != null)
-            IconButton(
-              icon: const Icon(Icons.cleaning_services_outlined),
-              tooltip: 'Clear what is done',
-              onPressed: () async {
-                // Messenger captured up front: a mounted check on the State says nothing
-                // to the analyzer about this closure's context.
-                final messenger = ScaffoldMessenger.of(context);
-                final cleared =
-                    await ref.read(groceryServiceProvider).clearDone(household.id);
-                messenger.showSnackBar(SnackBar(
-                  content: Text(cleared == 0
+          IconButton(
+            icon: const Icon(Icons.cleaning_services_outlined),
+            tooltip: 'Clear what is done',
+            onPressed: () async {
+              if (household != null) {
+                final cleared = await ref
+                    .read(groceryServiceProvider)
+                    .clearDone(household.id);
+                if (!context.mounted) return;
+                SnackBarHelper.showInfo(
+                  context,
+                  cleared == 0
                       ? 'Nothing to clear.'
-                      : 'Cleared $cleared item(s).'),
-                ));
-              },
-            ),
+                      : 'Cleared $cleared item(s).',
+                );
+              } else {
+                final cleared =
+                    ref.read(localGroceryProvider.notifier).clearDone();
+                SnackBarHelper.showInfo(
+                  context,
+                  cleared == 0
+                      ? 'Nothing to clear.'
+                      : 'Cleared $cleared item(s).',
+                );
+              }
+            },
+          ),
         ],
       ),
-      body: household == null ? _buildNoHousehold() : _buildList(household.id),
+      body: household == null
+          ? _buildLocalList()
+          : _buildHouseholdList(household.id),
     );
   }
 
-  Widget _buildNoHousehold() {
-    // A list is a household thing, so this explains rather than showing an empty page.
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.shopping_basket_outlined, size: 48),
-              const SizedBox(height: 16),
-              Text(
-                'The list is shared with a household',
-                style: Theme.of(context).textTheme.titleMedium,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 20),
-              FilledButton(
-                onPressed: () => context.push('/household'),
-                child: const Text('Set up a household'),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildList(String householdId) {
+  Widget _buildHouseholdList(String householdId) {
     final itemsAsync = ref.watch(groceryItemsProvider(householdId));
 
     return Align(
@@ -93,33 +127,145 @@ class _GroceryScreenState extends ConsumerState<GroceryScreen> {
         constraints: const BoxConstraints(maxWidth: 720),
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-              child: TextField(
-                controller: _addController,
-                decoration: InputDecoration(
-                  labelText: 'Add something',
-                  hintText: '2 lemons',
-                  suffixIcon: IconButton(
-                    icon: const Icon(Icons.add),
-                    onPressed: () => _add(householdId),
-                  ),
-                ),
-                onSubmitted: (_) => _add(householdId),
-              ),
-            ),
+            _buildAddField(onSubmit: () => _addHousehold(householdId)),
             Expanded(
               child: itemsAsync.when(
                 loading: () => const Center(child: CircularProgressIndicator()),
                 error: (_, __) => const Center(
-                  child: Text('Could not load the list. Check your connection.'),
+                  child:
+                      Text('Could not load the list. Check your connection.'),
                 ),
-                data: (items) =>
-                    items.isEmpty ? _buildEmpty() : _buildGrouped(householdId, items),
+                data: (items) => items.isEmpty
+                    ? _buildEmpty()
+                    : _buildGrouped(
+                        items: items,
+                        onToggle: (item, done) => ref
+                            .read(groceryServiceProvider)
+                            .setDone(householdId, item, done),
+                        onRemove: (item) async {
+                          await ref
+                              .read(groceryServiceProvider)
+                              .remove(householdId, item);
+                          if (mounted) {
+                            SnackBarHelper.showInfo(
+                                context, 'Removed ${item.display}.');
+                          }
+                        },
+                      ),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildLocalList() {
+    final items = ref.watch(localGroceryProvider);
+    final isSignedIn = ref.watch(isSignedInProvider);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Align(
+      alignment: Alignment.topCenter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 720),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+              child: Card(
+                color: colors.surfaceContainerLow,
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(Icons.devices_outlined,
+                              size: 20, color: colors.primary),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              isSignedIn
+                                  ? 'Saved in this browser. Start a synced kitchen list to access across devices or share with a household.'
+                                  : 'Saved in this browser. Sign in on the home screen if you want to sync across devices or share with a household.',
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ),
+                        ],
+                      ),
+                      if (isSignedIn) ...[
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            FilledButton.tonalIcon(
+                              onPressed: _creatingKitchen
+                                  ? null
+                                  : _createPersonalKitchen,
+                              icon: _creatingKitchen
+                                  ? const SizedBox(
+                                      width: 14,
+                                      height: 14,
+                                      child: CircularProgressIndicator(
+                                          strokeWidth: 2),
+                                    )
+                                  : const Icon(Icons.cloud_done_outlined,
+                                      size: 18),
+                              label: const Text('Start synced list'),
+                            ),
+                            TextButton(
+                              onPressed: () => context.push('/household'),
+                              child: const Text('Join with invite code'),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            _buildAddField(onSubmit: _addLocal),
+            Expanded(
+              child: items.isEmpty
+                  ? _buildEmpty()
+                  : _buildGrouped(
+                      items: items,
+                      onToggle: (item, done) => ref
+                          .read(localGroceryProvider.notifier)
+                          .setDone(item.id, done),
+                      onRemove: (item) {
+                        ref.read(localGroceryProvider.notifier).remove(item.id);
+                        SnackBarHelper.showInfo(
+                            context, 'Removed ${item.display}.');
+                      },
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAddField({required VoidCallback onSubmit}) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+      child: TextField(
+        controller: _addController,
+        decoration: InputDecoration(
+          labelText: 'Add something',
+          hintText: '2 lemons',
+          suffixIcon: IconButton(
+            icon: const Icon(Icons.add),
+            onPressed: onSubmit,
+          ),
+        ),
+        onSubmitted: (_) => onSubmit(),
       ),
     );
   }
@@ -139,9 +285,11 @@ class _GroceryScreenState extends ConsumerState<GroceryScreen> {
     );
   }
 
-  Widget _buildGrouped(String householdId, List<GroceryItem> items) {
-    // Already sorted by the service into store order with finished items last; this only
-    // inserts a heading when the section changes.
+  Widget _buildGrouped({
+    required List<GroceryItem> items,
+    required void Function(GroceryItem item, bool done) onToggle,
+    required void Function(GroceryItem item) onRemove,
+  }) {
     final rows = <Widget>[];
     String? currentAisle;
     var doneHeaderShown = false;
@@ -156,10 +304,13 @@ class _GroceryScreenState extends ConsumerState<GroceryScreen> {
         currentAisle = item.aisle;
         rows.add(_heading(_aisleLabel(item.aisle)));
       }
-      rows.add(_buildRow(householdId, item));
+      rows.add(_buildRow(item: item, onToggle: onToggle, onRemove: onRemove));
     }
 
-    return ListView(padding: const EdgeInsets.only(bottom: 24), children: rows);
+    return ListView(
+      padding: const EdgeInsets.only(bottom: 24),
+      children: rows,
+    );
   }
 
   Widget _heading(String text) => Padding(
@@ -173,7 +324,11 @@ class _GroceryScreenState extends ConsumerState<GroceryScreen> {
         ),
       );
 
-  Widget _buildRow(String householdId, GroceryItem item) {
+  Widget _buildRow({
+    required GroceryItem item,
+    required void Function(GroceryItem item, bool done) onToggle,
+    required void Function(GroceryItem item) onRemove,
+  }) {
     return Dismissible(
       key: ValueKey(item.id),
       direction: DismissDirection.endToStart,
@@ -183,15 +338,10 @@ class _GroceryScreenState extends ConsumerState<GroceryScreen> {
         color: Theme.of(context).colorScheme.errorContainer,
         child: const Icon(Icons.delete_outline),
       ),
-      onDismissed: (_) async {
-        await ref.read(groceryServiceProvider).remove(householdId, item);
-        if (mounted) SnackBarHelper.showInfo(context, 'Removed ${item.display}.');
-      },
+      onDismissed: (_) => onRemove(item),
       child: CheckboxListTile(
         value: item.done,
-        onChanged: (value) => ref
-            .read(groceryServiceProvider)
-            .setDone(householdId, item, value ?? false),
+        onChanged: (value) => onToggle(item, value ?? false),
         title: Text(
           item.display,
           style: item.done
@@ -210,8 +360,6 @@ class _GroceryScreenState extends ConsumerState<GroceryScreen> {
   Widget? _buildSubtitle(GroceryItem item) {
     final parts = [
       if (item.quantityLabel.isNotEmpty) item.quantityLabel,
-      // Where it came from, so a merged line can be traced back rather than being a
-      // number you have to trust.
       if (item.sourceTitles.isNotEmpty) 'for ${item.sourceTitles.join(', ')}',
     ];
     return parts.isEmpty ? null : Text(parts.join(' · '));
@@ -231,11 +379,23 @@ class _GroceryScreenState extends ConsumerState<GroceryScreen> {
         _ => 'Anything else',
       };
 
-  Future<void> _add(String householdId) async {
+  Future<void> _addHousehold(String householdId) async {
     final text = _addController.text.trim();
     if (text.isEmpty) return;
-    final ok = await ref.read(groceryServiceProvider).addManual(householdId, text);
+    final ok =
+        await ref.read(groceryServiceProvider).addManual(householdId, text);
     if (!mounted) return;
+    if (ok) {
+      _addController.clear();
+    } else {
+      SnackBarHelper.showError(context, 'Could not add that.');
+    }
+  }
+
+  void _addLocal() {
+    final text = _addController.text.trim();
+    if (text.isEmpty) return;
+    final ok = ref.read(localGroceryProvider.notifier).addManual(text);
     if (ok) {
       _addController.clear();
     } else {

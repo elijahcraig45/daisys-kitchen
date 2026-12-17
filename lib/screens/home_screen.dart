@@ -4,11 +4,14 @@ import 'package:go_router/go_router.dart';
 import 'package:recipe_keeper/models/recipe.dart';
 import 'package:recipe_keeper/providers/firebase_providers.dart';
 import 'package:recipe_keeper/providers/gemini_providers.dart';
+import 'package:recipe_keeper/providers/meal_plan_provider.dart';
 import 'package:recipe_keeper/services/import_export_service.dart';
 import 'package:recipe_keeper/theme/app_theme.dart';
 import 'package:recipe_keeper/utils/app_constants.dart';
+import 'package:recipe_keeper/utils/category_style.dart';
 import 'package:recipe_keeper/utils/debouncer.dart';
 import 'package:recipe_keeper/utils/snackbar_helper.dart';
+import 'package:recipe_keeper/widgets/meal_plan_sheet.dart';
 import 'package:recipe_keeper/widgets/recipe_card.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -30,7 +33,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     super.initState();
     final initialCategory = widget.initialCategory;
     if (initialCategory != null) {
-      // Provider state cannot be written while the widget is initialising.
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) {
           ref.read(selectedCategoryProvider.notifier).state = initialCategory;
@@ -50,11 +52,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Widget build(BuildContext context) {
     final recipesAsync = ref.watch(recipesStreamProvider);
     final categories = ref.watch(categoriesProvider);
+    final categoryCounts = ref.watch(categoryCountsProvider);
+    final scopedTotal = ref.watch(scopedRecipesProvider).length;
     final authService = ref.watch(authServiceProvider);
     final userAsync = ref.watch(currentUserProvider);
     final isAdmin = ref.watch(isAdminProvider).valueOrNull ?? false;
-    final selectedDifficulty = ref.watch(selectedDifficultyProvider);
-    final showFavoritesOnly = ref.watch(showFavoritesOnlyProvider);
+    final queuedMeals = ref.watch(mealQueueProvider);
+    final queuedIds = ref.watch(queuedRecipeIdsProvider);
     final screenWidth = MediaQuery.of(context).size.width;
     final isWideScreen = screenWidth > 900;
 
@@ -74,15 +78,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ],
         ),
         actions: [
-          if (showFavoritesOnly)
-            Chip(
-              avatar: Icon(Icons.favorite,
-                  size: 16, color: Theme.of(context).colorScheme.secondary),
-              label: const Text('Favorites'),
-              onDeleted: () =>
-                  ref.read(showFavoritesOnlyProvider.notifier).state = false,
-              deleteIcon: const Icon(Icons.close, size: 18),
+          IconButton(
+            tooltip: 'This Week (${queuedMeals.length})',
+            onPressed: () => MealPlanSheet.show(context),
+            icon: Badge(
+              isLabelVisible: queuedMeals.isNotEmpty,
+              label: Text('${queuedMeals.length}'),
+              child: const Icon(Icons.calendar_today_outlined),
             ),
+          ),
           IconButton(
             icon: const Icon(Icons.shopping_basket_outlined),
             tooltip: 'Groceries',
@@ -97,7 +101,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   onPressed: () => _showSignInDialog(context, ref),
                 );
               }
-              // Get user data from the actual user object
               final displayName = user.displayName ?? user.email ?? 'User';
               final photoUrl = user.photoURL;
 
@@ -171,8 +174,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             loading: () => const SizedBox(width: 48),
             error: (_, __) => const SizedBox(width: 48),
           ),
-          const SizedBox(width: 8),
-          PopupMenuButton(
+          const SizedBox(width: 4),
+          PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert),
             itemBuilder: (context) => [
               const PopupMenuItem(
@@ -219,16 +222,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           const SizedBox(width: 8),
         ],
       ),
-      // Below the sidebar's breakpoint the same content has to be reachable somehow, so
-      // it becomes a drawer. Scaffold supplies the menu button.
       drawer: isWideScreen
           ? null
           : Drawer(
               child: Builder(
-                // A context beneath this Scaffold, so closeDrawer finds the right one.
                 builder: (drawerContext) => SafeArea(
                   child: _buildSidebar(
-                    categories,
+                    categories: categories,
+                    categoryCounts: categoryCounts,
+                    scopedTotal: scopedTotal,
+                    queuedCount: queuedMeals.length,
                     onNavigate: () => Scaffold.of(drawerContext).closeDrawer(),
                   ),
                 ),
@@ -236,7 +239,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
       body: Row(
         children: [
-          // Sidebar for wide screens
           if (isWideScreen)
             Container(
               width: 280,
@@ -249,14 +251,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                 ),
               ),
-              child: _buildSidebar(categories),
+              child: _buildSidebar(
+                categories: categories,
+                categoryCounts: categoryCounts,
+                scopedTotal: scopedTotal,
+                queuedCount: queuedMeals.length,
+              ),
             ),
 
-          // Main content
           Expanded(
             child: Column(
               children: [
-                // Search and filters
                 Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.surface,
@@ -273,10 +278,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     constraints: const BoxConstraints(
                         maxWidth: AppTheme.maxContentWidth - 48),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _buildScopeBar(),
+                        Row(
+                          children: [
+                            Expanded(child: _buildScopeBar()),
+                            const SizedBox(width: 12),
+                            _buildSortButton(),
+                          ],
+                        ),
                         const SizedBox(height: 12),
-                        // Search bar
                         TextField(
                           controller: _searchController,
                           decoration: InputDecoration(
@@ -306,8 +317,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             });
                           },
                         ),
-
-                        // Filter chips (mobile)
                         if (!isWideScreen) ...[
                           const SizedBox(height: 12),
                           SingleChildScrollView(
@@ -319,27 +328,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 _buildDifficultyChip(DifficultyLevel.medium),
                                 const SizedBox(width: 8),
                                 _buildDifficultyChip(DifficultyLevel.hard),
-                                if (selectedDifficulty != null) ...[
-                                  const SizedBox(width: 8),
-                                  TextButton.icon(
-                                    onPressed: () => ref
-                                        .read(
-                                            selectedDifficultyProvider.notifier)
-                                        .state = null,
-                                    icon: const Icon(Icons.clear),
-                                    label: const Text('Clear'),
-                                  ),
-                                ],
                               ],
                             ),
                           ),
                         ],
+                        _buildActiveFiltersStrip(),
                       ],
                     ),
                   ),
                 ),
 
-                // Recipe grid
                 Expanded(
                   child: recipesAsync.when(
                     data: (_) {
@@ -353,6 +351,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       return LayoutBuilder(
                         builder: (context, constraints) => _buildRecipeGrid(
                           filteredRecipes,
+                          queuedIds,
                           constraints.maxWidth,
                         ),
                       );
@@ -392,10 +391,150 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  /// Filters, and the links that belong nowhere else. Inline on a wide screen, a drawer
-  /// below that — [onNavigate] is non-null only in the drawer, where a tap should close it.
-  Widget _buildSidebar(List<String> categories, {VoidCallback? onNavigate}) {
+  Widget _buildSortButton() {
+    final sortOrder = ref.watch(recipeSortOrderProvider);
+    final label = switch (sortOrder) {
+      RecipeSortOrder.newest => 'Newest',
+      RecipeSortOrder.quickest => 'Quickest',
+      RecipeSortOrder.alphabetical => 'A-Z',
+    };
+
+    return PopupMenuButton<RecipeSortOrder>(
+      tooltip: 'Sort recipes',
+      initialValue: sortOrder,
+      onSelected: (next) =>
+          ref.read(recipeSortOrderProvider.notifier).state = next,
+      itemBuilder: (context) => const [
+        PopupMenuItem(
+          value: RecipeSortOrder.newest,
+          child: Text('Newest first'),
+        ),
+        PopupMenuItem(
+          value: RecipeSortOrder.quickest,
+          child: Text('Quickest total time'),
+        ),
+        PopupMenuItem(
+          value: RecipeSortOrder.alphabetical,
+          child: Text('Alphabetical (A-Z)'),
+        ),
+      ],
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surfaceContainerLowest,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: Theme.of(context).colorScheme.outlineVariant,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.swap_vert,
+              size: 18,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(width: 6),
+            Text(label, style: Theme.of(context).textTheme.labelLarge),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildActiveFiltersStrip() {
+    final selectedCategory = ref.watch(selectedCategoryProvider);
+    final selectedDifficulty = ref.watch(selectedDifficultyProvider);
+    final selectedTag = ref.watch(selectedTagProvider);
+    final showFavorites = ref.watch(showFavoritesOnlyProvider);
+    final showQueue = ref.watch(showMealQueueOnlyProvider);
+
+    final chips = <Widget>[
+      if (selectedCategory != null)
+        InputChip(
+          avatar: Icon(CategoryStyle.iconFor(selectedCategory), size: 16),
+          label: Text(selectedCategory),
+          onDeleted: () =>
+              ref.read(selectedCategoryProvider.notifier).state = null,
+        ),
+      if (selectedDifficulty != null)
+        InputChip(
+          label: Text(
+            selectedDifficulty.name[0].toUpperCase() +
+                selectedDifficulty.name.substring(1),
+          ),
+          onDeleted: () =>
+              ref.read(selectedDifficultyProvider.notifier).state = null,
+        ),
+      if (selectedTag != null && selectedTag.isNotEmpty)
+        InputChip(
+          avatar: const Icon(Icons.local_offer_outlined, size: 15),
+          label: Text(selectedTag),
+          onDeleted: () => ref.read(selectedTagProvider.notifier).state = null,
+        ),
+      if (showFavorites)
+        InputChip(
+          avatar: Icon(
+            Icons.favorite,
+            size: 15,
+            color: Theme.of(context).colorScheme.secondary,
+          ),
+          label: const Text('Favorites'),
+          onDeleted: () =>
+              ref.read(showFavoritesOnlyProvider.notifier).state = false,
+        ),
+      if (showQueue)
+        InputChip(
+          avatar: Icon(
+            Icons.event_available,
+            size: 15,
+            color: Theme.of(context).colorScheme.primary,
+          ),
+          label: const Text('This Week'),
+          onDeleted: () =>
+              ref.read(showMealQueueOnlyProvider.notifier).state = false,
+        ),
+    ];
+
+    if (chips.isEmpty) return const SizedBox.shrink();
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          ...chips,
+          if (chips.length > 1)
+            TextButton(
+              onPressed: _clearAllFilters,
+              child: const Text('Clear all'),
+            ),
+        ],
+      ),
+    );
+  }
+
+  void _clearAllFilters() {
+    ref.read(selectedCategoryProvider.notifier).state = null;
+    ref.read(selectedDifficultyProvider.notifier).state = null;
+    ref.read(selectedTagProvider.notifier).state = null;
+    ref.read(showFavoritesOnlyProvider.notifier).state = false;
+    ref.read(showMealQueueOnlyProvider.notifier).state = false;
+  }
+
+  Widget _buildSidebar({
+    required List<String> categories,
+    required Map<String, int> categoryCounts,
+    required int scopedTotal,
+    required int queuedCount,
+    VoidCallback? onNavigate,
+  }) {
     final inDrawer = onNavigate != null;
+    final selectedCategory = ref.watch(selectedCategoryProvider);
+    final showQueue = ref.watch(showMealQueueOnlyProvider);
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -410,20 +549,38 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ListTile(
           leading: const Icon(Icons.all_inclusive),
           title: const Text('All Recipes'),
-          selected: ref.watch(selectedCategoryProvider) == null,
+          trailing: _buildCountBadge(scopedTotal),
+          selected: selectedCategory == null && !showQueue,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(8),
           ),
           onTap: () {
             ref.read(selectedCategoryProvider.notifier).state = null;
+            ref.read(showMealQueueOnlyProvider.notifier).state = false;
             onNavigate?.call();
           },
         ),
+        if (queuedCount > 0)
+          ListTile(
+            leading: const Icon(Icons.event_available),
+            title: const Text('This Week'),
+            trailing: _buildCountBadge(queuedCount),
+            selected: showQueue,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+            onTap: () {
+              ref.read(showMealQueueOnlyProvider.notifier).state = !showQueue;
+              onNavigate?.call();
+            },
+          ),
         ...categories.map((category) {
+          final count = categoryCounts[category] ?? 0;
           return ListTile(
-            leading: const Icon(Icons.category),
+            leading: Icon(CategoryStyle.iconFor(category)),
             title: Text(category),
-            selected: ref.watch(selectedCategoryProvider) == category,
+            trailing: _buildCountBadge(count),
+            selected: selectedCategory == category,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(8),
             ),
@@ -433,8 +590,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             },
           );
         }),
-        // The narrow layout already carries difficulty as chips above the grid, so the
-        // drawer would be a second control for the same state.
         if (!inDrawer) ...[
           const Divider(),
           Padding(
@@ -449,8 +604,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           _buildDifficultyListTile(DifficultyLevel.hard),
         ],
         const Divider(),
-        // Here rather than in the account menu: there is no account menu when signed out,
-        // and signed out is now where most people arrive.
         ListTile(
           leading: const Icon(Icons.privacy_tip_outlined),
           title: const Text('Privacy and terms'),
@@ -464,8 +617,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  /// The library switcher: which recipes are on screen. Navigation rather than a filter,
-  /// so it stays visible at every width instead of living in the drawer.
+  Widget _buildCountBadge(int count) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(
+        '$count',
+        style: theme.textTheme.labelSmall,
+      ),
+    );
+  }
+
   Widget _buildScopeBar() {
     final scope = ref.watch(recipeScopeProvider);
     final hasHousehold = ref.watch(myHouseholdProvider).valueOrNull != null;
@@ -486,16 +652,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           selected: {scope},
           onSelectionChanged: (selection) {
             final next = selection.first;
-            // Tapping Household without one goes to where you can make one, rather than
-            // selecting a scope that is empty by construction.
             if (next == RecipeScope.household && !hasHousehold) {
               context.push('/household');
               return;
             }
             ref.read(recipeScopeProvider.notifier).state = next;
-            // Favourites is a hidden toggle in the overflow menu, and it survives a scope
-            // change — which reads as an empty library rather than an active filter.
             ref.read(showFavoritesOnlyProvider.notifier).state = false;
+            ref.read(selectedCategoryProvider.notifier).state = null;
           },
         ),
       ),
@@ -541,9 +704,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  Widget _buildRecipeGrid(List<Recipe> recipes, double availableWidth) {
-    // Cap the measure so cards stay a comfortable reading width on large
-    // displays instead of stretching into a four-across sprawl.
+  Widget _buildRecipeGrid(
+    List<Recipe> recipes,
+    Set<String> queuedIds,
+    double availableWidth,
+  ) {
     final contentWidth = availableWidth > AppTheme.maxContentWidth
         ? AppTheme.maxContentWidth
         : availableWidth;
@@ -568,15 +733,32 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             mainAxisSpacing: 20,
           ),
           itemCount: recipes.length,
-          itemBuilder: (context, index) => _buildRecipeCard(recipes[index]),
+          itemBuilder: (context, index) =>
+              _buildRecipeCard(recipes[index], queuedIds),
         ),
       ),
     );
   }
 
-  Widget _buildRecipeCard(Recipe recipe) {
+  Widget _buildRecipeCard(Recipe recipe, Set<String> queuedIds) {
+    final id = recipe.firestoreId;
+    final isQueued = id != null && queuedIds.contains(id);
+
     return RecipeCard(
       recipe: recipe,
+      isQueued: isQueued,
+      onToggleQueue: id == null
+          ? null
+          : () {
+              final added =
+                  ref.read(mealQueueProvider.notifier).toggle(recipe);
+              SnackBarHelper.showInfo(
+                context,
+                added
+                    ? 'Added "${recipe.title}" to This Week.'
+                    : 'Removed "${recipe.title}" from This Week.',
+              );
+            },
       onTap: () => context.push(
         '/recipe/${recipe.firestoreId}',
         extra: recipe,
@@ -585,8 +767,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   Widget _buildEmptyState() {
-    // A hint only where there is something to act on. Empty because you have written
-    // nothing needs a nudge; empty because a search matched nothing does not.
     final hint = ref.watch(recipeScopeProvider) == RecipeScope.mine &&
             ref.watch(currentUserProvider).valueOrNull == null
         ? 'Sign in to add your own.'
@@ -630,7 +810,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         return;
       }
 
-      // Add each recipe to Firestore
       int successCount = 0;
       for (final recipe in recipes) {
         final id = await firestoreService.addRecipe(recipe);
@@ -678,7 +857,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Sign in'),
-        content: const Text('To add or edit recipes. Browsing needs no account.'),
+        content:
+            const Text('To add or edit recipes. Browsing needs no account.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
@@ -712,7 +892,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  /// Show options for adding a recipe
   void _showAddRecipeOptions(BuildContext context) {
     final isGeminiEnabled =
         ref.read(isGeminiEnabledProvider).valueOrNull ?? false;
@@ -742,8 +921,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ],
               ),
               const SizedBox(height: 24),
-
-              // Step-by-step editor
               ListTile(
                 leading: Container(
                   padding: const EdgeInsets.all(8),
@@ -762,10 +939,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   context.push('/recipe/new');
                 },
               ),
-
               const SizedBox(height: 12),
-
-              // Quick paste with AI
               ListTile(
                 leading: Container(
                   padding: const EdgeInsets.all(8),
@@ -807,7 +981,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       }
                     : null,
               ),
-
               const SizedBox(height: 8),
             ],
           ),
@@ -816,7 +989,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
   }
 
-  /// Show quick paste import dialog
   Future<void> _showQuickPasteImport(BuildContext context) async {
     final controller = TextEditingController();
     bool isProcessing = false;
@@ -887,7 +1059,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       setDialogState(() => isProcessing = true);
 
                       try {
-                        // Extract recipe using Gemini
                         final recipe = await ref.read(
                           extractRecipeFromTextProvider(text).future,
                         );
@@ -901,7 +1072,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           return;
                         }
 
-                        // Save the recipe
                         final firestoreService =
                             ref.read(firestoreServiceProvider);
                         final authService = ref.read(authServiceProvider);
